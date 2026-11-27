@@ -1,0 +1,11 @@
+Fake numbers get feedback on the layout. Real numbers get feedback on trust.
+
+When we prototyped Glint's business accounts, every price and chart came from real, public market data. The rounding questions came up early, and the feedback got specific.
+
+Our rule: public data, yes. Personal or client-confidential data, never.
+
+Where real data isn't right, sample data should borrow its awkwardness.
+
+Link in bio.
+
+#Prototyping #AIPrototyping #ProductDesign #FintechDesign #UXDesign #UIDesign #UserTesting #DataDesign #UXResearch #DesignProcess #Fintech #DesignEngineering

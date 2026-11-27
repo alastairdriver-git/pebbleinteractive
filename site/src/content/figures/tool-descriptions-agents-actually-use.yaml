@@ -1,0 +1,22 @@
+figures:
+  - id: what-to-say
+    type: checklist
+    tone: light
+    eyebrow: MCP tool descriptions
+    title: What a description should say
+    items:
+      - What it does
+      - When to use it
+      - "When not to, and what instead"
+      - What it returns
+      - What it changes
+  - id: errors-that-help
+    type: comparison
+    eyebrow: Tool errors
+    title: Errors that say what to do
+    left:
+      label: Dead end
+      items: [Error, Invalid input, 404 Not Found, Something went wrong]
+    right:
+      label: Next step
+      items: [No component called Buton, Did you mean Button?, Call list_components, Nothing was changed]

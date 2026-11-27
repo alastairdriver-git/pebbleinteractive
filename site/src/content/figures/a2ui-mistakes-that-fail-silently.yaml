@@ -1,0 +1,33 @@
+figures:
+  - id: loud-or-silent
+    type: comparison
+    tone: light
+    eyebrow: A2UI validation
+    title: Loud or silent
+    left:
+      label: Fails loudly
+      items:
+        - A catalogue id the client hasn't registered
+        - A data model path without a leading slash
+        - A binding on a fixed-list property
+        - "@path in a template child list"
+    right:
+      label: Fails silently
+      items:
+        - "{\"path\"} instead of {\"@path\"}"
+        - A child id with a typo
+        - A root not called root
+        - A data path that doesn't exist
+        - A status the component doesn't know
+  - id: catch-them
+    type: checklist
+    eyebrow: Before a surface ships
+    title: How to catch silent failures
+    items:
+      - Every binding uses @path
+      - Every child id resolves
+      - One component is called root
+      - Every absolute data path exists
+      - Free-text values are in their allowed list
+      - onError is wired up and fails the test
+      - Someone looks at the result

@@ -1,0 +1,23 @@
+figures:
+  - id: logical-not-physical
+    type: comparison
+    tone: light
+    eyebrow: Right-to-left
+    title: Logical names, not physical
+    left:
+      label: Physical
+      items: [margin-left, padding-right, "left: 0", "text-align: left", space.inset.left]
+    right:
+      label: Logical
+      items: [margin-inline-start, padding-inline-end, "inset-inline-start: 0", "text-align: start", space.inset.start]
+  - id: mirror-or-not
+    type: grid
+    eyebrow: Icons in right-to-left
+    title: Mirror it, or leave it alone
+    items:
+      - { label: Back and forward arrows, note: Mirror }
+      - { label: List chevrons, note: Mirror }
+      - { label: Progress bars, note: Mirror }
+      - { label: Media playback, note: Keep as it is }
+      - { label: Clocks, note: Keep as it is }
+      - { label: Logos and checkmarks, note: Keep as it is }

@@ -1,0 +1,87 @@
+# DRAFT ARTICLE: site/src/content/articles/a2ui-mistakes-that-fail-silently.md
+# is still draft: true. Publish it before this video goes out, or the url 404s.
+# Video script for the article of the same name. Headless: code and steps,
+# no camera. Everything here is from the article.
+# Edit freely, then set approved: true (Ali only).
+title: The A2UI mistakes that fail silently
+eyebrow: AI in the design process
+url: pebbleinteractive.com/articles/a2ui-mistakes-that-fail-silently
+approved: false
+scenes:
+  - type: title
+    eyebrow: AI in the design process
+    kicker: Pebble Interactive
+    title: Valid A2UI can still render nothing
+    say: >
+      An A2UI message can pass validation and still render nothing, or the wrong thing.
+      Validation checks shape. It doesn't check meaning.
+
+  - type: statement
+    text: A mistake and a delay look the same
+    say: >
+      A2UI is built for streaming, so the renderer has to tolerate things that haven't arrived yet.
+      Anything it can read as not yet, or empty, fails without a word.
+
+  - type: code
+    heading: "@path for values, path for lists"
+    filename: schedule.json
+    code: |
+      {
+        "id": "s1",
+        "component": "Stat",
+        "value": { "@path": "/counts/out" }
+      }
+
+      "children": {
+        "componentId": "item",
+        "path": "/items"
+      }
+    highlight: [4, 9]
+    caption: From the schedule example in the article.
+    say: >
+      In protocol one point oh, a binding uses at path. The older path key still validates,
+      but the resolver never reads it, so the Stat shows no number.
+      The twist is that a template child list still uses plain path.
+
+  - type: points
+    heading: Ids and paths that point at nothing
+    points:
+      - A child id with a typo
+      - A root not called root
+      - A slash in a template path
+    say: >
+      Change a child id from stats to stat, and the renderer waits for a component that never comes.
+      Call the root main, and the surface stays blank.
+      In a list template, a leading slash breaks the path.
+
+  - type: code
+    heading: Fallbacks hide typos
+    filename: catalogue.ts
+    code: |
+      const tone =
+        STATUS_TONE[status] ?? "neutral";
+    highlight: [2]
+    caption: "\"In review\" instead of \"needs review\" gets a grey pill."
+    say: >
+      Free text values hide typos too. Our status maps to a badge tone, with neutral as the fallback.
+      If the agent sends in review instead of needs review, nothing rejects it.
+
+  - type: steps
+    heading: Catch them before a user does
+    steps:
+      - Lint every binding
+      - Resolve every child id and root
+      - Check paths and allowed values
+      - Wire up onError and fail on it
+      - Look at the result
+    say: >
+      The checks are simple. Lint the bindings. Resolve every child id, and check one is root.
+      Check data paths and free text values. Wire up on error, and fail the test on any error.
+      Then look at the surface yourself.
+
+  - type: end
+    cta: Read the full article
+    url: pebbleinteractive.com/articles
+    say: >
+      Validation checks shape. Tests check meaning. Every trap, with real snippets,
+      is at pebbleinteractive dot com.

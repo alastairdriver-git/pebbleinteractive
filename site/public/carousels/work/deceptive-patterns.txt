@@ -1,0 +1,13 @@
+Dr Harry Brignull coined the term deceptive patterns in 2010. We designed and built the site that brings his book, examples library and legal cases into one place.
+
+By 2023 Harry had a book, a category that had become law in several jurisdictions, and an old website struggling to keep up.
+
+We built the new site in Webflow, with every pattern, regulation and real-world case in its own structured record, all cross-referencing each other. Examples, legal cases and resources live in Airtable and sync to the site through Whalesync, so one update flows through with every link intact.
+
+The book went from EPUB into structured CMS entries, with a table of contents, deep links and search across more than 30 chapters.
+
+The result is one site with more than 800 real-world examples in its hall of shame, kept current from a single source of truth.
+
+pebbleinteractive.com/work/deceptive-patterns
+
+#DeceptivePatterns #DesignEthics #Webflow #Airtable #UXDesign

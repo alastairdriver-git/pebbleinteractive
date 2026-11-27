@@ -1,0 +1,13 @@
+Most products with more than one platform end up with more than one design system. Nobody chooses it.
+
+The app team needs a button on Monday, the web team needs one on Wednesday, and by the end of the quarter there are two blues and two type scales.
+
+At Pocket Films we led design from the start, so we built a single token foundation that the iOS app, the provider platform and the admin all inherit, with light, dark and brand themes.
+
+The test I keep coming back to: if a difference comes from how the platform is used, keep it. If it comes from two teams not talking, remove it.
+
+The full article covers what to share, what to let diverge and where to begin if you already have drift.
+
+pebbleinteractive.com/articles/one-token-foundation-three-platforms
+
+#DesignSystems #DesignTokens #ProductDesign #iOSDesign

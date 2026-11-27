@@ -6,6 +6,43 @@ pubDate: 2026-11-16
 draft: false
 products: [design-system-mcp-guide, mcp-for-designers]
 keywords: [AI visibility, generative engine optimisation, GEO, AEO, ChatGPT, Google AI Mode, AI Overviews, Gemini, Claude, Perplexity, Copilot, Google Business Profile, llms.txt, structured data]
+carousel:
+  hook: "AI assistants mostly learn about you from live search"
+  problem: "Ask an assistant about a business and the answer mostly comes from a live search of listings, reviews and your own pages. Several assistants now sell ads."
+  points:
+    - { icon: Search, title: "Retrieval matters more than training", body: "Training data is slow to change and can't be edited. The search an assistant runs while it answers is what a business can influence." }
+    - { icon: MapPin, title: "Listings feed the answers", body: "Google Business Profile was the most-cited source in BrightLocal's study of local AI searches. Claim Bing Places, Apple Business and Yelp too." }
+    - { icon: Megaphone, title: "Ads sit apart, they say", body: "ChatGPT, Google and Copilot now carry ads. Each says ads can't buy a place in the answer, but nobody outside can audit that." }
+    - { icon: Gauge, title: "Measure across many runs", body: "Assistants rarely return the same list twice. Position in a list means little. How often you appear across many runs can be measured." }
+  takeaways: ["Claim and complete your listings", "Make the facts match everywhere", "Write answer-first pages in plain text", "Watch trends, not single answers"]
+  caption: >
+    When someone asks ChatGPT, Gemini, Claude or Perplexity about a business, the
+    answer mostly comes from a live search, not from what the model memorised.
+
+
+    So the way in runs through what those searches read: business listings, review
+    sites, merchant feeds and your own pages.
+
+
+    I checked each assistant against primary sources in November 2026. Google Business
+    Profile matters most for Google's assistants. Yelp now licenses data to OpenAI.
+    ChatGPT, Google and Copilot carry ads, and each says ads can't buy a place in the
+    answer.
+
+
+    Measuring it is harder than it looks. Assistants rarely give the same list twice,
+    so watch how often you appear across many runs.
+
+
+    The first steps are unglamorous: claim your listings, make the facts match
+    everywhere, earn reviews and write answer-first pages.
+
+
+    We've made similar changes to our own site. Full write-up:
+    pebbleinteractive.com/articles/how-brands-show-up-in-ai-assistants
+
+
+    #AIVisibility #GEO #LocalSEO #AISearch
 ---
 
 When someone asks an AI assistant about a business, the answer mostly comes from a live web search run at that moment, not from what the model memorised in training. So the way into ChatGPT, Gemini, Claude, Perplexity and Copilot runs through the sources those searches read: business listings, review sites, merchant feeds and your own pages. Several assistants now sell ads. Every company that does says ads sit apart from the answer and can't buy a place in it.

@@ -1,0 +1,82 @@
+# Video script for the article of the same name. Headless: code and steps,
+# no camera. Edit freely, then set approved: true (Ali only).
+title: Name tokens for what they do, not how they look
+eyebrow: Design systems in practice
+url: pebbleinteractive.com/articles/name-tokens-for-what-they-do
+approved: false
+scenes:
+  - type: title
+    eyebrow: Design systems in practice
+    kicker: Pebble Interactive
+    title: Name tokens for what they do
+    say: >
+      A token called blue five hundred tells you what a colour is.
+      It doesn't tell you when to use it.
+
+  - type: statement
+    text: grey-400, grey-500 or grey-600?
+    say: >
+      If the only choices for secondary text are three greys, everyone picks a different one.
+      Nobody is wrong, because the system never said. That's how drift starts.
+
+  - type: steps
+    heading: Three tiers, three kinds of name
+    steps:
+      - "Primitive: color.teal.600"
+      - "Semantic: color.action.primary"
+      - "Component: button.background"
+    say: >
+      Most token systems that work have three tiers. Primitives are named for the value.
+      Semantic tokens are named for the job, and that's what product code uses.
+      Component tokens are optional, for one part that needs to change on its own.
+
+  - type: code
+    heading: The semantic token carries the decision
+    filename: tokens.json
+    code: |
+      {
+        "color": {
+          "teal": { "600": { "$value": "#0f6e6b" } },
+          "action": {
+            "primary": {
+              "$value": "{color.teal.600}",
+              "$description": "Main action in a view. Use once per view."
+            }
+          }
+        }
+      }
+    highlight: [6, 7]
+    caption: Simplified from the DTCG 2025.10 example in the article.
+    say: >
+      Here's a primitive and a semantic token. The semantic one points at the primitive,
+      and its description says what it's for. Whoever chose the value checked it once,
+      and everyone who uses the name gets that for free.
+
+  - type: points
+    heading: Why purpose names pay off
+    points:
+      - Dark mode is just another file
+      - The name stays true in every theme
+      - AI tools can find the right one
+    say: >
+      Purpose names make themes cheap. Dark mode is a second file with different values for the same names.
+      And an AI tool asked for error text can find color dot text dot danger by its name.
+      It can't find red six hundred by meaning.
+
+  - type: steps
+    heading: Renaming without breaking things
+    steps:
+      - Agree the new names
+      - Alias the old name to the new one
+      - Mark the old one deprecated
+      - Migrate, then remove
+    say: >
+      Token names are an API, so rename in stages. Agree the names. Alias the old one to the new.
+      Mark it deprecated so people see the warning where they work. Then migrate, and remove it in a later release.
+
+  - type: end
+    cta: Read the full article
+    url: pebbleinteractive.com/articles
+    say: >
+      Name the job, not the colour. The full guide, with a naming pattern and examples,
+      is at pebbleinteractive dot com.

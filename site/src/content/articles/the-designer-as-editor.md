@@ -7,6 +7,31 @@ draft: false
 related: [brightlocal, glint]
 products: [advanced-design-system-audit, design-system-health-check]
 keywords: [AI design review, design judgement, curating AI output, design systems, prototyping, design critique]
+carousel:
+  hook: "Generating is cheap. Reviewing is the work."
+  problem: "AI tools produce ten polished options before your tea is finished. The polish looks the same whether the thinking is sound or not, so it tells you nothing."
+  points:
+    - { icon: FileText, title: "Edit against something written", body: "Have the requirement and your design system open beside the draft. Without them, you're only giving opinions." }
+    - { icon: ListChecks, title: "Check the screen, not polish", body: "Look for invented components, near-miss tokens, missing states and accessibility gaps. Generated screens almost always show the happy middle." }
+    - { icon: Search, title: "Look for what's missing", body: "The tool shows you what it made, not what it left out. Go back to the requirement and look for what isn't there." }
+    - { icon: BookOpen, title: "Edit the system, not the screen", body: "When a correction comes up three times, write it down where the tool will read it. Then it fixes every screen after." }
+  takeaways: ["Generating is cheap, reviewing is the work", "Never review against taste alone", "Polish tells you nothing", "Turn repeated corrections into guidance"]
+  caption: >
+    Ask an AI tool for a dashboard and you'll get one. Ask again and you'll get another.
+
+    By the time you've finished your tea there are ten, and every one of them looks finished.
+
+    The slow part used to be making the thing. Now it's deciding which one is right and what's wrong with it. We think the best name for that job is editor.
+
+    A good editor reads harder than anyone else and represents the reader, who isn't in the room. For AI output, that means checking screens, copy and code against the requirement and the design system, not against taste.
+
+    And when the same correction comes up three times, write it into the system so it fixes every screen that comes after.
+
+    The full article has checklists for screens, copy and code.
+
+    pebbleinteractive.com/articles/the-designer-as-editor
+
+    #AIDesign #DesignSystems #ProductDesign #DesignCritique
 ---
 
 Ask an AI tool for a dashboard and you'll get one. Ask again and you'll get another. By the time you've finished your tea there are ten, and every one of them looks finished.

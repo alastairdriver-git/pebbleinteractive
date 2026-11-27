@@ -1,0 +1,13 @@
+Most A2UI examples online are for older versions, and fail without an error.
+
+A2UI lets AI agents show real interfaces made from your components, not walls of text. The protocol is simple once you've seen one surface end to end.
+
+So the A2UI starter guide follows one: an email settings surface, from the agent's first message to the user's click and the agent's answer. It shows data binding the 1.0 way, and the old binding that passes validation but never works.
+
+Then you design the first three components of a catalogue from your own design system, write a first surface by hand and check it against a 16-point checklist.
+
+It's a free 10-page PDF, checked against A2UI 1.0 on a2ui.org on 16 November 2026. No code needed, just JSON.
+
+pebbleinteractive.com/products/a2ui-starter-guide
+
+#A2UI #GenerativeUI #AIAgents #DesignSystems

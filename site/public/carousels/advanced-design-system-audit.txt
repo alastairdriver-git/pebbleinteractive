@@ -1,0 +1,13 @@
+Audit your design system properly, without hiring someone to do it.
+
+The free health check tells you where you're drifting. Fixing it needs the detail.
+
+The advanced audit expands each of its six areas into 137 specific checks. Each one says what to check, how to test it, the WCAG 2.2 criterion where one applies, and how serious a failure is.
+
+It covers every theme, not just the default: light, dark, high contrast and Windows forced colours, plus keyboard, focus, motion and right-to-left. It also checks whether AI tools can read your docs and reach your tokens and components.
+
+You get a 20-page PDF workbook and an Excel sheet that scores as you go, flags blockers and works out your fix order. A team usually needs two to five working days. It's a structured review, not a certification.
+
+$29 (£24): pebbleinteractive.com/products/advanced-design-system-audit
+
+#DesignSystems #Accessibility #WCAG #DesignTokens #a11y

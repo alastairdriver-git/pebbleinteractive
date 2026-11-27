@@ -1,0 +1,9 @@
+35% of patients with follow-up data maintained or improved their cardiovascular risk score.
+
+That's from a six-month pilot at the Ball Tree GP practice, using Metadvice's clinical decision support.
+
+As sole designer, I worked with its data scientists and a practising GP, and built the front end in TypeScript and Tailwind CSS so what shipped matched the design.
+
+Link in bio.
+
+#CaseStudy #HealthTech #HealthcareDesign #ClinicalDecisionSupport #DesignSystems #ProductDesign #UXDesign #UIDesign #DataDesign #TailwindCSS #TypeScript #DesignEngineering

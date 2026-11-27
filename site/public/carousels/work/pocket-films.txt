@@ -1,0 +1,13 @@
+One token foundation, three platforms, and a five-star launch on iOS.
+
+Pocket Films is an AI-powered platform connecting filmmakers with creative service providers. It needed a product built from scratch for two very different audiences: production teams sourcing locations, crew and equipment, and providers looking to be discovered.
+
+We led design from the start. One token foundation defined colour, type, spacing and components once, and cascaded them to the iOS app, the provider platform and the admin, with light, dark and brand themes.
+
+We designed the workflows for project creation, provider discovery, shortlisting and team collaboration, and the interface for Juno AI, which matches providers to live production needs rather than keywords. A showcase video built from the Figma designs told the story to studios and clients.
+
+Pocket Films launched on iOS with a five-star rating and more than 400 service providers onboarded.
+
+pebbleinteractive.com/work/pocket-films
+
+#DesignSystems #DesignTokens #ProductDesign #MobileDesign

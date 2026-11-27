@@ -1,0 +1,57 @@
+# Short: build a colour ramp in OKLCH. Pebble's own teal (hue 195).
+# Values computed: OKLCH → sRGB hex, WCAG contrast against white.
+# Voice: Ali. Points to the name-tokens article.
+title: Build a colour ramp in 30 seconds
+eyebrow: Design tokens
+url: pebbleinteractive.com/articles/name-tokens-for-what-they-do
+approved: false
+scenes:
+  - type: title
+    eyebrow: Design tokens
+    kicker: Pebble Interactive
+    title: A colour ramp in 30 seconds
+    say: Here's how to build a colour ramp that actually behaves.
+
+  - type: swatches
+    heading: One hue, nine steps
+    swatches:
+      - { color: "#d1f7f7", label: "teal.100" }
+      - { color: "#a3eae9", label: "teal.200" }
+      - { color: "#78d7d6", label: "teal.300" }
+      - { color: "#3fc0c0", label: "teal.400" }
+      - { color: "#00a4a5", label: "teal.500", dark: true }
+      - { color: "#008888", label: "teal.600", dark: true }
+      - { color: "#006b6b", label: "teal.700", dark: true }
+      - { color: "#004e4f", label: "teal.800", dark: true }
+      - { color: "#003334", label: "teal.900", dark: true }
+    say: >
+      Pick one hue, then step the lightness down in even jumps, from one hundred to nine hundred.
+      In OKLCH, lightness is designed to match how bright a colour looks, so even steps look even.
+
+  - type: swatches
+    heading: Where text and borders pass
+    swatches:
+      - { color: "#3fc0c0", label: "teal.400", note: "2.2:1 on white" }
+      - { color: "#00a4a5", label: "teal.500", note: "3.1:1 · borders, icons", dark: true }
+      - { color: "#008888", label: "teal.600", note: "4.3:1", dark: true }
+      - { color: "#006b6b", label: "teal.700", note: "6.3:1 · text", dark: true }
+      - { color: "#004e4f", label: "teal.800", note: "9.5:1", dark: true }
+    say: >
+      Now check it against white. Five hundred is the first step past three to one, enough for borders and icons.
+      Seven hundred is the first past four and a half to one, so that's your text colour.
+
+  - type: steps
+    heading: Then name it
+    steps:
+      - "Primitives: teal.100 to teal.900"
+      - "Semantic: color.text.link → teal.700"
+      - "Product code uses the semantic name"
+    say: >
+      Then name it. The ramp is your primitives, named for the value.
+      Semantic tokens point at them by job, like colour text link pointing at seven hundred.
+      And product code only ever uses the semantic name.
+
+  - type: end
+    cta: How to name the rest
+    url: pebbleinteractive.com/articles
+    say: The full guide to naming tokens is at pebbleinteractive dot com.

@@ -1,0 +1,13 @@
+A web prototype can feel so close to finished that the native apps seem like a formality. They aren't.
+
+iOS and Android have their own languages, conventions and gatekeepers. Treat them as a port of the web and the apps feel slightly foreign on both.
+
+What a design system and a good prototype can do is remove most of the guesswork. Keep tokens in one neutral source and generate Swift, Kotlin and CSS from it. Agree component names and variants across platforms. Settle the flow, content and data on the web, where it's cheap.
+
+AI coding tools help with the mechanical parts. A person still has to check accessibility with VoiceOver and TalkBack, platform conventions and store rules.
+
+At Pocket Films, one token foundation fed the iOS app, the provider platform and the admin.
+
+More in the full article: pebbleinteractive.com/articles/from-prototype-to-real-ios-and-android-apps
+
+#DesignSystems #SwiftUI #JetpackCompose #DesignTokens #MobileDesign

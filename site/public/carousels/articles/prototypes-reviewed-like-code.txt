@@ -1,0 +1,13 @@
+Most design handoffs still depend on someone reading a file and guessing.
+
+The questions that matter, like "do we have that component?" or "what happens when this list is empty?", turn up weeks after the design was agreed.
+
+At BrightLocal we're embedded in the Product Design team. Our prototypes live in the design system repository, go through pull requests like code and carry usage guidance in Storybook. It's a way of working the in-house team now shares.
+
+Designers get specific feedback early. Developers see design before it's a ticket. Everyone looks at the same thing, at the same time, in the same place.
+
+It doesn't replace research or design critique. Review catches the wrong parts. Critique asks if it's the right idea.
+
+Full article: pebbleinteractive.com/articles/prototypes-reviewed-like-code
+
+#DesignSystems #Prototyping #Storybook #DesignHandoff

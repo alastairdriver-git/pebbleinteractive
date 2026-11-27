@@ -1,0 +1,77 @@
+# Video script for the article of the same name. Headless: code and steps,
+# no camera. Edit freely, then set approved: true (Ali only).
+title: "Turn it up: designing high-contrast light and dark themes"
+eyebrow: Design systems in practice
+url: pebbleinteractive.com/articles/high-contrast-light-and-dark
+approved: false
+scenes:
+  - type: title
+    eyebrow: Design systems in practice
+    kicker: Pebble Interactive
+    title: High contrast is two themes
+    say: >
+      Most teams with a high-contrast theme have one. Black on white.
+      But high contrast is two themes, not one.
+
+  - type: statement
+    text: More contrast, and dark mode too
+    say: >
+      People who ask their device for more contrast may also prefer dark mode.
+      A single bright theme only serves half of them.
+
+  - type: points
+    heading: What changes when you turn it up
+    points:
+      - Borders go solid
+      - Subtle text gets stronger
+      - Focus rings get heavier
+      - Outlines replace shadows
+    say: >
+      So turn it up, on purpose. Input borders go solid and thicker.
+      Subtle grey text moves towards seven to one. Focus rings get heavier.
+      And shadows give way to a clear edge.
+
+  - type: statement
+    text: Not pure white on pure black
+    say: >
+      High-contrast dark isn't pure white on pure black. For some readers, that seems to glow.
+      Off-white on near-black still clears seven to one with room to spare.
+
+  - type: code
+    heading: Four themes, one set of names
+    filename: themes.css
+    code: |
+      /* Light */
+      --color-border-control: #7b878e;
+
+      /* Dark */
+      --color-border-control: #71808a;
+
+      /* HC light: prefers-contrast */
+      --color-border-control: #0b0f12;
+
+      /* HC dark: both at once */
+      --color-border-control: #e3e7e9;
+    highlight: [7, 8, 10, 11]
+    caption: One name, four values. Simplified from the article.
+    say: >
+      Do it with purpose-named tokens. Color border control exists once.
+      Light, dark, and both high-contrast themes each give it a value,
+      and the browser tells you which one the person asked for.
+
+  - type: steps
+    heading: Try it on one screen
+    steps:
+      - Pick one screen
+      - Write the two high-contrast sets
+      - Look at all four side by side
+      - Fix what the defaults got wrong
+    say: >
+      It's a good design exercise. Pick one screen, write the two high-contrast colour sets,
+      and look at all four together. The results often look sharper, and they show you what to fix in the defaults.
+
+  - type: end
+    cta: Read the full article
+    url: pebbleinteractive.com/articles
+    say: >
+      Turn it up, twice. The full article, with a live demo, is at pebbleinteractive dot com.

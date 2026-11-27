@@ -6,6 +6,27 @@ pubDate: 2026-11-16
 draft: false
 products: [a2ui-catalogue-guide, a2ui-starter-guide]
 keywords: [A2UI, A2UI catalogue, component catalogue, generative UI, AI agents, design systems, catalog.json, agent interfaces]
+carousel:
+  hook: "Agents can only place what's in your catalogue"
+  problem: "With A2UI 1.0, the catalogue sets the limits of every screen an agent composes. Deciding what goes in it is a product decision."
+  points:
+    - { icon: Compass, title: "Start from screens, not the library", body: "Sketch the screens you most want an agent to build as trees of your components. Keep the ones that recur." }
+    - { icon: Puzzle, title: "Keep it small", body: "Every component and property ends up in the agent's prompt. Eight to fifteen components covers a lot of ground." }
+    - { icon: Tag, title: "Properties carry meaning, not style", body: "No colours, pixel sizes or fonts. The agent says what something means and the component decides how it looks." }
+    - { icon: GitBranch, title: "Version it, give it an owner", body: "Version the catalogue id when you break something. The design system team owns it, and changes are reviewed like components." }
+  takeaways: ["Choosing the catalogue is a product decision", "Keep components that recur across screens", "Properties carry meaning, never styling", "Review catalogue changes like components"]
+  caption: >
+    With A2UI 1.0, an agent can only place components your app lists in its catalogue.
+
+    That makes the catalogue the limit of every screen an agent will ever compose for you. Choosing what goes in it is a product decision, and it belongs with the people who look after the design system.
+
+    Our catalogue has 15 components, built on Grade and themed with Pebble's tokens. When an agent composes a surface from it, it can't choose a colour, a font or a spacing value, because the catalogue gives it no way to.
+
+    The article covers how we chose our components, shaped their properties, version the catalogue and decide who owns it.
+
+    pebbleinteractive.com/articles/your-catalogue-is-your-design-system
+
+    #A2UI #GenerativeUI #AIAgents #DesignSystems
 ---
 
 With A2UI 1.0, an agent can only place components that your app has listed in its catalogue. So the catalogue sets the limits of every screen an agent will ever compose for you. Choosing what goes in it, what each component is called and what its properties allow is a product decision, and it belongs with the people who look after the design system.

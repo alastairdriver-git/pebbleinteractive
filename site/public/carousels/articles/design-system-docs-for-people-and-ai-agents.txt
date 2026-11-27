@@ -1,0 +1,13 @@
+Your design system documentation has a second reader now.
+
+A person skims, looks at the pictures and asks a colleague when something's unclear. An AI agent reads every word, takes it literally and never asks. If the answer isn't written down, it makes one up.
+
+So it invents components, uses raw hex values and puts three primary buttons on one screen. That isn't the tool being careless. It's filling gaps in the docs.
+
+The fix is to write down the judgement that usually lives in people's heads: when to use a component, when not to, and what to use instead. Keep it in plain text beside the code, then test it by giving a tool a real task.
+
+And keep one set of docs, not two. What agents need is what people always wanted from design system docs too.
+
+Full article: pebbleinteractive.com/articles/design-system-docs-for-people-and-ai-agents
+
+#DesignSystems #Documentation #AIinDesign #Storybook

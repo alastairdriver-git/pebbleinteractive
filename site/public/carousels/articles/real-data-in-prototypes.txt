@@ -1,0 +1,15 @@
+Show someone "£1,234.56" in every balance and they'll talk about the layout.
+
+Show them today's real price of gold and they'll talk about whether they'd trust it with their money.
+
+When we designed and prototyped Glint's business accounts, every price and chart came from real, public market data. People believed it, the formatting and rounding questions showed up early, and the feedback got specific.
+
+Our rule is simple: public data, yes. Personal or client-confidential data, never.
+
+Where real data isn't right, as with BrightLocal's listings, good sample data should borrow the awkwardness of the real thing.
+
+AI tools have made wiring up a public feed a short job, so there's less reason to prototype with round numbers.
+
+pebbleinteractive.com/articles/real-data-in-prototypes
+
+#Prototyping #ProductDesign #FintechDesign #AIPrototyping

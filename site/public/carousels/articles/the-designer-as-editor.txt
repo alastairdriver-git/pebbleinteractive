@@ -1,0 +1,15 @@
+Ask an AI tool for a dashboard and you'll get one. Ask again and you'll get another.
+
+By the time you've finished your tea there are ten, and every one of them looks finished.
+
+The slow part used to be making the thing. Now it's deciding which one is right and what's wrong with it. We think the best name for that job is editor.
+
+A good editor reads harder than anyone else and represents the reader, who isn't in the room. For AI output, that means checking screens, copy and code against the requirement and the design system, not against taste.
+
+And when the same correction comes up three times, write it into the system so it fixes every screen that comes after.
+
+The full article has checklists for screens, copy and code.
+
+pebbleinteractive.com/articles/the-designer-as-editor
+
+#AIDesign #DesignSystems #ProductDesign #DesignCritique

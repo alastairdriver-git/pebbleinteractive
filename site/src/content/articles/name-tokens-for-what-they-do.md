@@ -7,6 +7,44 @@ draft: false
 related: [pocket-films]
 products: [design-tokens-guide, design-tokens-starter-guide, token-naming-cheat-sheet]
 keywords: [design token naming, semantic tokens, token naming convention, design tokens, DTCG, primitive tokens, component tokens, dark mode, high contrast, design systems]
+carousel:
+  hook: "Name tokens for their job, not their colour"
+  problem: "A token called blue-500 says what a colour is, not when to use it. Everyone has to decide, and the name stops being true when a theme changes it."
+  points:
+    - { icon: Tag, title: "Purpose names carry the decision", body: "color.text.subtle is for hints, captions and metadata. Whoever chose the value checked its contrast once, and everyone using the name benefits." }
+    - { icon: Layers, title: "Three tiers, three kinds of name", body: "Primitives are named for the value. Semantic tokens are named for the job, and product code uses those. Component tokens are optional." }
+    - { icon: Moon, title: "The mode is a value", body: "Dark mode is a second file where the same names point at different values. No component changes or needs to know the mode." }
+    - { icon: Bot, title: "AI tools find names by meaning", body: "A tool asked for error text can find color.text.danger. It can't find red-600 by meaning, so it guesses." }
+  takeaways: ["Appearance names stay in the primitive tier", "Product code uses purpose names only", "Never put the mode in the name", "Rename with an alias, then deprecate"]
+  caption: >
+    A token called blue-500 tells you what a colour is. It doesn't tell you when to
+    use it.
+
+
+    So everyone building a screen decides for themselves. Some pick grey-500 for
+    secondary text, some pick grey-600. Nobody is wrong, because the system never
+    said.
+
+
+    Then dark mode arrives, and either the name becomes a lie or every component needs
+    a condition to swap it.
+
+
+    Purpose names fix this. color.text.subtle makes the decision once, in the token,
+    and stays true in light, dark and high contrast. At Pocket Films, one token
+    foundation carried light, dark and brand themes across the iOS app, provider
+    platform and admin.
+
+
+    Purpose names help AI tools too. A tool can find color.text.danger by meaning. It
+    can't do that with red-600.
+
+
+    How to name tokens, with a pattern and a safe way to rename:
+    pebbleinteractive.com/articles/name-tokens-for-what-they-do
+
+
+    #DesignTokens #DesignSystems #DarkMode #AIinDesign
 ---
 
 Name design tokens for the job they do, not the value they hold. A name like `blue-500` or `grey-light` describes a colour, so every designer and developer who uses it has to decide whether it's the right colour for the job, and the name stops being true the moment a theme changes the value. A name like `color.text.subtle` or `color.action.primary` makes that decision once, in the token, and stays true in light, dark and high-contrast modes. Keep appearance names for your raw palette, and give product code only purpose names.

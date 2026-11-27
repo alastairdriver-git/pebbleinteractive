@@ -6,6 +6,42 @@ pubDate: 2026-11-16
 draft: false
 products: [design-system-mcp-guide, mcp-for-designers]
 keywords: [Figma MCP, Figma MCP server, Figma Console MCP, Southleft, MCP, design tokens, Figma variables, Code Connect, design system audit, AI in design]
+carousel:
+  hook: "Official Figma MCP or Console MCP? We use both"
+  problem: "The two servers now overlap, since both can read files and write to Figma. So which do you reach for, and when?"
+  points:
+    - { icon: Figma, title: "Official server: design context", body: "It gives an agent the layout, the variables a frame uses and, through Code Connect, the code components it maps to." }
+    - { icon: Database, title: "Console MCP: looking after the system", body: "Southleft's open-source server sets up and batch-updates variables, syncs tokens, audits file health and checks Figma against code." }
+    - { icon: PenTool, title: "Both can write to Figma now", body: "Each can run Plugin API code in your file. Treat either as a power tool. Try writes on a copy and review what changed." }
+    - { icon: Gauge, title: "Check limits before relying on it", body: "The official server is limited by plan and seat. Console MCP is free but self-run, so Figma's REST API rate limits apply." }
+  takeaways: ["Official server for design context and Code Connect", "Console MCP for variables, audits and parity", "Start writes on a copy", "Check plan, seat and rate limits"]
+  caption: >
+    We use Figma's official MCP server and Southleft's Figma Console MCP. Both, for
+    different jobs.
+
+
+    The official server is how we give an AI tool design context from a Figma file:
+    the layout, the variables a frame uses, and the code components it maps to
+    through Code Connect.
+
+
+    Console MCP is how we look after the system itself. Setting up variables in
+    batches, syncing tokens, running health audits and checking parity between Figma
+    and code.
+
+
+    They overlap more than they used to, since both can now write to Figma. Treat
+    either as a power tool and try writes on a copy first.
+
+
+    Neither will fix a design system that isn't ready. That work still comes first.
+
+
+    I've written up what each is for, how we use them together and what they cost:
+    pebbleinteractive.com/articles/figma-mcp-vs-figma-console-mcp
+
+
+    #Figma #MCP #DesignSystems #DesignTokens #AIinDesign
 ---
 
 We use both, for different jobs. Figma's official MCP server is how we give an AI tool design context from a Figma file: the layout, the variables a frame uses, and the code components it maps to. Southleft's Figma Console MCP is how we manage variables and audit a design system file. They now overlap, since both can write to Figma, but each is stronger at its own end of the work.

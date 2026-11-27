@@ -1,0 +1,11 @@
+Three financial institutions, four countries, one design system.
+
+Smart Pension's platform serves over a million savers and £10 billion of assets. It's used by Smart Pension UK, Allied Irish Bank and Zurich Insurance Group, and each needed its own brand on the same product, across countries and languages, without splitting into separate codebases.
+
+We established the Keystone design system from scratch: tokens, Figma libraries and a React front end. Existing designs moved onto it through a programme called Lift and Shift. It's now live in four countries, including right-to-left languages.
+
+Every application on the platform was redesigned on Keystone, with a beta programme that delivered more than 15 beta features, five of them adopted into the platform. Alongside that, email, SMS and in-app campaigns, A/B tested on small cohorts, increased user engagement by 24%.
+
+pebbleinteractive.com/work/smart-pension
+
+#DesignSystems #Fintech #DesignTokens #ProductDesign

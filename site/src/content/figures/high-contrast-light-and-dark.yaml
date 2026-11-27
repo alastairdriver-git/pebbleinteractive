@@ -1,0 +1,21 @@
+figures:
+  - id: turn-it-up
+    type: comparison
+    tone: light
+    eyebrow: High contrast
+    title: What turning it up changes
+    left:
+      label: Default themes
+      items: [Pale grey borders, Subtle grey text, Shadows for depth, Thin focus ring, Colour shows status]
+    right:
+      label: High-contrast themes
+      items: [Solid two-pixel borders, Subtle text at 7:1, Outlines for edges, Heavier focus ring, Icon and border too]
+  - id: four-themes
+    type: grid
+    eyebrow: Four themes
+    title: One set of names, four themes
+    items:
+      - { label: Light, note: The default }
+      - { label: Dark, note: "prefers-color-scheme: dark" }
+      - { label: HC light, note: "prefers-contrast: more" }
+      - { label: HC dark, note: "Both, together" }

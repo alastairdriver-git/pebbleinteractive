@@ -7,6 +7,31 @@ draft: false
 related: [glint, brightlocal]
 products: [design-system-health-check]
 keywords: [prototyping, real data, fintech design, user research, AI prototyping]
+carousel:
+  hook: "Real data in prototypes changes the conversation"
+  problem: "Placeholder content is chosen to fit, so every screen looks balanced. Real data usually arrives after sign-off, the most expensive time to find a problem."
+  points:
+    - { icon: TrendingUp, title: "Real prices, real reactions", body: "At Glint, every price and chart came from public market data. People asked how prices were calculated, not whether it looked good." }
+    - { icon: Search, title: "Edge cases show up early", body: "Real prices exposed formatting, rounding and currency questions while they were still cheap to answer." }
+    - { icon: ShieldCheck, title: "Public data yes, personal never", body: "Market prices and open datasets are fair game. Anything that identifies a customer, or that a client hasn't cleared, stays out." }
+    - { icon: Database, title: "Make sample data awkward", body: "When real data isn't right, borrow its mess: long names, missing fields, odd characters. Make it up badly, on purpose." }
+  takeaways: ["Fake data hides layout problems", "Use public data, never personal data", "Cache it, cite it, fail visibly", "Make sample data messy on purpose"]
+  caption: >
+    Show someone "£1,234.56" in every balance and they'll talk about the layout.
+
+    Show them today's real price of gold and they'll talk about whether they'd trust it with their money.
+
+    When we designed and prototyped Glint's business accounts, every price and chart came from real, public market data. People believed it, the formatting and rounding questions showed up early, and the feedback got specific.
+
+    Our rule is simple: public data, yes. Personal or client-confidential data, never.
+
+    Where real data isn't right, as with BrightLocal's listings, good sample data should borrow the awkwardness of the real thing.
+
+    AI tools have made wiring up a public feed a short job, so there's less reason to prototype with round numbers.
+
+    pebbleinteractive.com/articles/real-data-in-prototypes
+
+    #Prototyping #ProductDesign #FintechDesign #AIPrototyping
 ---
 
 Show someone a prototype with "£1,234.56" in every balance and they'll talk about the layout. Show them the same screen with today's real price of gold, and they'll talk about whether they'd trust it with their money.

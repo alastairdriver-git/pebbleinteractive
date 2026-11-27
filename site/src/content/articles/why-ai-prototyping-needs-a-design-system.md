@@ -7,6 +7,29 @@ draft: false
 related: [brightlocal, glint]
 products: [design-tokens-guide, design-system-mcp-guide]
 keywords: [AI prototyping, design systems, design tokens, generative UI, prototyping]
+carousel:
+  hook: "Plausible isn't the same as usable"
+  problem: "AI makes a settings page in seconds. Nearly-right spacing, odd buttons, stray colours and unlabelled toggles: it looks finished and can't be used."
+  points:
+    - { icon: Tag, title: "Tokens limit the choices", body: "If the only spacing and colour values available are your tokens, generated screens land on your rhythm, contrast and dark mode." }
+    - { icon: Boxes, title: "Components replace invention", body: "With a component library, AI composes screens from parts you've already designed, tested and built. Known pieces, not new unknowns." }
+    - { icon: BookOpen, title: "Guidance carries judgement", body: "Tell the tool when to use each component, not just how. It's the part most teams never write down." }
+    - { icon: GitPullRequest, title: "Prototypes you can review", body: "Made from real components, a prototype can go through pull request review. Developers spot anything new before it's built." }
+  takeaways: ["Speed is no longer the bottleneck", "Name tokens by purpose, not appearance", "Document when to use each component", "Judgement scales through the system"]
+  caption: >
+    AI can make a settings page in seconds. It won't be your settings page.
+
+    The spacing will be close but not the same. There'll be a component you don't have, a colour that isn't in your palette and a toggle with no visible label. You get plausible output, fast, and the plausibility hides how much of it is wrong.
+
+    In our work with BrightLocal, the cost of trying another direction is now close to zero. So the question isn't "can we make this?" but "is this right, and could we actually ship it?"
+
+    A design system answers the second half. Tokens limit the choices, components replace invention and usage guidance carries the judgement.
+
+    Most design systems were written for people, not tools. The article covers what to fix first.
+
+    pebbleinteractive.com/articles/why-ai-prototyping-needs-a-design-system
+
+    #AIPrototyping #DesignSystems #DesignTokens #GenerativeUI
 ---
 
 Ask an AI tool for a settings page and you'll have one in seconds. It will have a sidebar, some toggles, a save button and a pleasant grey palette. It will look like a settings page.

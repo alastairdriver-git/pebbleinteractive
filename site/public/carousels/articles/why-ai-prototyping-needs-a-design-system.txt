@@ -1,0 +1,13 @@
+AI can make a settings page in seconds. It won't be your settings page.
+
+The spacing will be close but not the same. There'll be a component you don't have, a colour that isn't in your palette and a toggle with no visible label. You get plausible output, fast, and the plausibility hides how much of it is wrong.
+
+In our work with BrightLocal, the cost of trying another direction is now close to zero. So the question isn't "can we make this?" but "is this right, and could we actually ship it?"
+
+A design system answers the second half. Tokens limit the choices, components replace invention and usage guidance carries the judgement.
+
+Most design systems were written for people, not tools. The article covers what to fix first.
+
+pebbleinteractive.com/articles/why-ai-prototyping-needs-a-design-system
+
+#AIPrototyping #DesignSystems #DesignTokens #GenerativeUI

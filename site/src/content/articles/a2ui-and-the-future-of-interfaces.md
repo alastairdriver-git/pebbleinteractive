@@ -7,6 +7,41 @@ draft: false
 related: [brightlocal]
 products: [a2ui-catalogue-guide, a2ui-starter-guide]
 keywords: [A2UI, generative UI, AI agents, design systems, component catalogue, agent interfaces]
+carousel:
+  hook: "Agents should arrange your components, not invent UI"
+  problem: "Agents can help with tasks nobody designed a screen for, but mostly answer in text. Letting them show an interface risks giving up control of your product."
+  points:
+    - { icon: Blocks, title: "The agent describes, the client renders", body: "The agent sends a stream of JSON describing the UI. Your app builds it from its own native components." }
+    - { icon: ShieldCheck, title: "Data, not code", body: "A2UI sends declarative data, never executable code. The agent can only place components from your registered catalogue." }
+    - { icon: Layers, title: "The catalogue is your design system", body: "Everything composed inherits your tokens, themes and accessibility work. The agent can't produce a button that isn't yours. It can only ask for one." }
+    - { icon: Compass, title: "Design work moves, it doesn't vanish", body: "Someone still decides what's in the catalogue, sets the rules and reviews what gets composed. Payments and consent are better as fixed screens." }
+  takeaways: ["Agents choose and arrange, they don't invent", "Your catalogue sets the ceiling on quality", "A2UI 1.0 is stable enough to build on", "Tidy components, tokens and states now"]
+  caption: >
+    Most interfaces were decided in advance. AI agents don't fit that model.
+
+
+    An agent can help with a task nobody designed a screen for, but today it mostly
+    answers in text. That's a poor way to pick a date or compare three options.
+
+
+    A2UI, now at 1.0, lets an agent describe an interface as JSON. Your app renders
+    it from a catalogue of your own components. Data, not code.
+
+
+    That catalogue is, in effect, your design system. Everything the agent composes
+    inherits your tokens, themes and accessibility work. A thin, inconsistent system
+    gives it little to work with. A well-made one gives it a great deal.
+
+
+    The preparation is work that pays off anyway: fewer, clearer components,
+    purpose-named tokens and states built in.
+
+
+    I've written up what A2UI is and what it asks of your design system:
+    pebbleinteractive.com/articles/a2ui-and-the-future-of-interfaces
+
+
+    #DesignSystems #GenerativeUI #A2UI #AIAgents
 ---
 
 Almost every interface in use today was decided in advance. A team worked out which screens the product needed, designed each one and shipped them. When you open the app, you get the screens they chose, in the order they chose.

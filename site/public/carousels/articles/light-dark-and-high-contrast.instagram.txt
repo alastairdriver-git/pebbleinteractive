@@ -1,0 +1,11 @@
+You tested the light theme. What about the other three?
+
+Dark mode lowers the contrast of secondary text. Increased contrast exposes faint borders. Windows forced colours removes shadows, and takes focus rings with them.
+
+Give each purpose-named token a value per theme, give components a real border, and do a short pass in every mode.
+
+If a theme is in the menu, someone relies on it.
+
+Link in bio.
+
+#Accessibility #A11y #DarkMode #HighContrast #DesignSystems #DesignTokens #InclusiveDesign #WebAccessibility #UIDesign #UXDesign #FrontEnd #QA

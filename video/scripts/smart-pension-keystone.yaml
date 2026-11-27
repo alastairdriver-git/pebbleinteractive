@@ -1,0 +1,54 @@
+# Case study short: Smart Pension / Keystone. Headless: the real Keystone
+# screen recording plus steps. Everything here is from the published case study.
+# Edit freely, then set approved: true (Ali only).
+title: "Building Keystone: one design system, four countries"
+eyebrow: Case study · Fintech
+url: pebbleinteractive.com/work/smart-pension
+approved: false
+scenes:
+  - type: title
+    eyebrow: Case study · Fintech
+    kicker: Pebble Interactive
+    title: One design system, three institutions, four countries
+    say: >
+      How do you give three financial institutions their own brand,
+      on one product, without splitting it into three codebases?
+
+  - type: statement
+    text: Every partner needed its own brand on the same platform.
+    say: >
+      Smart Pension's platform is used by Smart Pension, Allied Irish Bank and Zurich.
+      Each needed its own brand, across countries and languages, on the same product.
+
+  - type: media
+    src: /work/smart-pension/smartpension-keystone-trimmed.mp4
+    caption: The Keystone design system.
+    say: >
+      So we built Keystone from scratch. Tokens, Figma libraries, and a React front end,
+      all from one source.
+
+  - type: steps
+    heading: How it rolled out
+    steps:
+      - Build the system from scratch
+      - Lift and shift existing designs
+      - Redesign every application on it
+    say: >
+      Then a lift and shift programme moved the existing designs onto the new system,
+      and every application on the platform was redesigned on Keystone.
+
+  - type: points
+    heading: Where it is now
+    points:
+      - Live in four countries
+      - Right-to-left languages included
+      - Over a million savers
+    say: >
+      Keystone is now live in four countries, including right-to-left languages,
+      with over a million savers managing their retirement on it.
+
+  - type: end
+    cta: Read the case study
+    url: pebbleinteractive.com/work/smart-pension
+    say: >
+      One system, many brands. Read the full case study at pebbleinteractive dot com.

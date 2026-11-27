@@ -1,0 +1,44 @@
+# Short quiz: name the job, not the colour. Three rounds from the article's
+# "Instead of / Use" table. Voice: Rae. Points to the name-tokens article.
+title: What's the job?
+eyebrow: Token quiz
+url: pebbleinteractive.com/articles/name-tokens-for-what-they-do
+voice: rae
+approved: false
+scenes:
+  - type: title
+    eyebrow: Token quiz
+    kicker: Pebble Interactive
+    title: What's the job?
+    say: Quick quiz. I show you a token name, you tell me what it's for.
+
+  - type: statement
+    text: "blue-500"
+    say: Round one. Blue five hundred. What's it for? Exactly. Nobody knows.
+
+  - type: compare
+    heading: Round one
+    left: { label: "Named for the colour", bad: true, items: ["blue-500"] }
+    right: { label: "Named for the job", items: ["color.action.primary"] }
+    say: Rename it for the job. Colour, action, primary. Now everyone knows when to use it.
+
+  - type: compare
+    heading: Round two
+    left: { label: "Named for the colour", bad: true, items: ["grey-light"] }
+    right: { label: "Named for the job", items: ["color.text.subtle"] }
+    say: Grey light? Wrong the second dark mode arrives. Colour, text, subtle.
+
+  - type: compare
+    heading: Round three
+    left: { label: "Named for the colour", bad: true, items: ["red"] }
+    right: { label: "Named for the job", items: ["color.text.danger"] }
+    say: And red, for errors? Colour, text, danger. Separates error text from every other red.
+
+  - type: statement
+    text: Name the job, not the colour.
+    say: Three for three. Name the job, not the colour.
+
+  - type: end
+    cta: The full naming guide
+    url: pebbleinteractive.com/articles
+    say: The full naming guide is at pebbleinteractive dot com.

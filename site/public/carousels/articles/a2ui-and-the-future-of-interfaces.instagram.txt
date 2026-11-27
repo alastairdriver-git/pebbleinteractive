@@ -1,0 +1,11 @@
+AI agents shouldn't have to answer everything in text.
+
+A2UI 1.0 lets an agent describe an interface as JSON, and your app renders it from a catalogue of your own components. Data, not code.
+
+That catalogue is, in effect, your design system. A thin one gives the agent little to work with. A well-made one gives it a great deal.
+
+Swipe for what A2UI asks of your system.
+
+Link in bio.
+
+#A2UI #GenerativeUI #AIAgents #DesignSystems #DesignTokens #UIDesign #UXDesign #ProductDesign #FrontEnd #AIDesign #DesignEngineering #ComponentLibrary

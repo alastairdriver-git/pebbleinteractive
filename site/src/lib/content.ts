@@ -18,10 +18,15 @@ export async function getProducts(): Promise<CollectionEntry<"products">[]> {
 }
 
 /** Minutes to read, at 230 words a minute. */
-export const readingTime = (body = "") =>
-  Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 230));
+/* Live demos in an article sit between <!-- live-demo --> and <!-- /live-demo -->:
+   raw HTML and CSS that shouldn't count as reading or go into the Markdown copy. */
+export const stripDemos = (body = "", replacement = "") =>
+  body.replace(/<!-- live-demo -->[\s\S]*?<!-- \/live-demo -->/g, replacement);
 
-export const wordCount = (body = "") => body.split(/\s+/).filter(Boolean).length;
+export const readingTime = (body = "") =>
+  Math.max(1, Math.round(stripDemos(body).split(/\s+/).filter(Boolean).length / 230));
+
+export const wordCount = (body = "") => stripDemos(body).split(/\s+/).filter(Boolean).length;
 
 export const formatDate = (d: Date) =>
   d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });

@@ -1,0 +1,51 @@
+# Micro-tip short (30 to 45 seconds): one A2UI mistake, shown in code.
+# Source: the A2UI notes in .claude/skills/pebble-content/SKILL.md and the
+# a2ui/ package. Pairs with the draft article "a2ui-mistakes-that-fail-silently"
+# (update url once it's published). Edit freely, then set approved: true (Ali only).
+title: The A2UI binding that validates and never works
+eyebrow: A2UI tip
+url: pebbleinteractive.com/articles
+approved: true  # Ali, 26 Nov 2026: "I approve using my voice"
+scenes:
+  - type: title
+    eyebrow: A2UI tip
+    kicker: Pebble Interactive
+    title: The binding that validates, and never works
+    say: >
+      Here's an A2UI mistake that passes validation and then shows nothing at all.
+
+  - type: code
+    heading: This looks fine
+    filename: surface.json
+    code: |
+      "text": { "path": "/user/name" }
+    highlight: [1]
+    say: >
+      You bind a text component to your data with path. The message validates.
+      But the text never appears, and nothing tells you why.
+
+  - type: code
+    heading: This is what works
+    filename: surface.json
+    code: |
+      "text": { "@path": "/user/name" }
+    highlight: [1]
+    say: >
+      In protocol one point oh, data bindings use at path. One character,
+      and the value resolves.
+
+  - type: points
+    heading: Two more to watch
+    points:
+      - Template lists keep componentId and path
+      - Enum props can't be bound
+    say: >
+      Two more. Template child lists still use component I D and path, without the at sign.
+      And enum props can't be bound at all, so use a dynamic string instead.
+
+  - type: end
+    cta: More A2UI on the blog
+    url: pebbleinteractive.com/articles
+    say: >
+      Test every surface in a real renderer before you ship it.
+      More on A2UI at pebbleinteractive dot com.

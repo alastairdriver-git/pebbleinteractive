@@ -1,0 +1,13 @@
+Stop AI tools inventing UI. Give them your design system.
+
+AI coding tools are fast, but without access to your design system they guess. You get near-miss colours, invented components and a review pile that cancels out the speed.
+
+MCP for your design system is a 16-page guide and a working TypeScript MCP server that serves your tokens and component docs to Claude Code, Claude Desktop, Cursor and VS Code. Point it at your repo, run the test script, then connect each tool.
+
+The guide also covers writing component docs that agents read and follow, an example AGENTS.md, and keeping the server read-only and secure, with a clear owner.
+
+The result: generated screens that use your real components, not a guess.
+
+$29 (£24), with updated versions as MCP changes: pebbleinteractive.com/products/design-system-mcp-guide
+
+#MCP #DesignSystems #ClaudeCode #Cursor #AIinDesign

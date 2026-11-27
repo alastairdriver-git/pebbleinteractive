@@ -1,0 +1,15 @@
+Most teams test the light theme and assume the rest will follow. They don't.
+
+Dark mode lowers the contrast of secondary text. Increased-contrast settings expose faint borders. Windows forced colours removes box shadows, and takes focus rings and selected states with them.
+
+The failures are predictable, so a few minutes per theme catches most of them.
+
+The fix starts in the tokens. Give each purpose-named token its own value in light, dark and high contrast, so components never need to know which theme they're in. Give components a real border and an outline for focus, so the browser has something to colour.
+
+Then do the same short pass in every mode, with browser emulation on each change and real operating system settings each release.
+
+If a theme is in the settings menu, someone is relying on it.
+
+Full checklist: pebbleinteractive.com/articles/light-dark-and-high-contrast
+
+#Accessibility #DesignSystems #DarkMode #DesignTokens #a11y

@@ -17,12 +17,12 @@ function chunk(words: Word[], max: number) {
   return out;
 }
 
-export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
+export const Captions: React.FC<{ words: Word[]; lead?: number }> = ({ words, lead = LEAD }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const L = useLayout();
   if (!words.length) return null;
-  const t = frame / fps - LEAD;
+  const t = frame / fps - lead;
   const chunks = chunk(words, L.portrait ? 5 : 8);
   const idx = chunks.findIndex((c) => t < c[c.length - 1].end + 0.15);
   const current = idx === -1 ? null : chunks[idx];

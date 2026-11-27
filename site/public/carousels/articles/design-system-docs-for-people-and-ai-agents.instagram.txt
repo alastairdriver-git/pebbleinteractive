@@ -1,0 +1,9 @@
+Your design system docs have a second reader now.
+
+A person skims and asks a colleague. An AI agent reads every word, takes it literally and never asks. If the answer isn't written down, it makes one up.
+
+Write down the judgement that lives in people's heads: when to use a component, when not to, and what to use instead. One set of docs, for both.
+
+Link in bio.
+
+#DesignSystems #Documentation #AIAgents #AIDesign #Storybook #UXDesign #UIDesign #ProductDesign #FrontEnd #DesignOps #DesignEngineering #TechnicalWriting

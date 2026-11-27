@@ -1,0 +1,22 @@
+figures:
+  - id: big-bang-vs-lift-and-shift
+    type: comparison
+    eyebrow: Moving a live product
+    title: A big-bang redesign, or lift and shift
+    left:
+      label: Big-bang redesign
+      items: [One launch date, Everything changes at once, "Hard to tell what broke, and why", The product waits]
+    right:
+      label: Lift and shift
+      items: [Ships screen by screen, Looks the same at first, Each screen checked against the old one, Redesign follows on the system]
+  - id: migration-steps
+    type: steps
+    tone: light
+    eyebrow: Lift and shift
+    title: Five steps, in order
+    items:
+      - { label: Take an inventory, note: "Every colour, type size, spacing value and component" }
+      - { label: Map old values to tokens, note: "Merge near-duplicates, keep brand differences as themes" }
+      - { label: Build the components screens use, note: Most common first }
+      - { label: Move one screen at a time, note: "Compare with the live version, then ship" }
+      - { label: Redesign on the system, note: Improvements land in shared parts }

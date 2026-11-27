@@ -11,7 +11,7 @@ export async function GET() {
   const line = (title: string, url: string, desc: string) => `- [${title}](${SITE_URL}${url}): ${desc}`;
   const body = `# Pebble Interactive
 
-> Pebble Interactive is a UK design systems studio (Pebble Interactive Ltd, Brighton, founded 2012, run by Alastair Driver). We design and build design systems, prototypes and product interfaces for regulated, data-heavy products in fintech, healthcare, marketplaces and SaaS, and we make Grade, an open design system for AI prototyping.
+> Pebble Interactive is a Brighton design systems and AI prototyping studio (Pebble Interactive Ltd, founded 2012). It is run by Alastair Driver, a Brighton-based design engineer and AI prototyper (https://www.alastairdriver.com). We design and build design systems, AI-generated prototypes and product interfaces for regulated, data-heavy products in fintech, healthcare, marketplaces and SaaS, and we make Grade, an open design system for AI prototyping.
 
 Contact: hello@pebbleinteractive.com
 

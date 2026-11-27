@@ -1,0 +1,13 @@
+When someone asks ChatGPT, Gemini, Claude or Perplexity about a business, the answer mostly comes from a live search, not from what the model memorised.
+
+So the way in runs through what those searches read: business listings, review sites, merchant feeds and your own pages.
+
+I checked each assistant against primary sources in November 2026. Google Business Profile matters most for Google's assistants. Yelp now licenses data to OpenAI. ChatGPT, Google and Copilot carry ads, and each says ads can't buy a place in the answer.
+
+Measuring it is harder than it looks. Assistants rarely give the same list twice, so watch how often you appear across many runs.
+
+The first steps are unglamorous: claim your listings, make the facts match everywhere, earn reviews and write answer-first pages.
+
+We've made similar changes to our own site. Full write-up: pebbleinteractive.com/articles/how-brands-show-up-in-ai-assistants
+
+#AIVisibility #GEO #LocalSEO #AISearch

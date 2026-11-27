@@ -1,0 +1,11 @@
+Nobody chooses to have two design systems. It just happens.
+
+The app team needs a button on Monday, the web team on Wednesday, and by the end of the quarter there are two blues.
+
+At Pocket Films, one token foundation fed the iOS app, the provider platform and the admin.
+
+The test: a difference from how a platform is used stays. A difference from teams not talking goes.
+
+Link in bio.
+
+#DesignSystems #DesignTokens #iOSDesign #ProductDesign #UIDesign #UXDesign #MobileDesign #WebDesign #CrossPlatform #DesignOps #Theming #DesignEngineering

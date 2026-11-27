@@ -1,0 +1,66 @@
+# "AI 101: what the flip is an AI harness?" Ali, multicam in his home studio
+# (boom mic). Clips from ElevenLabs Avatars, one per line, four angles as
+# Styles: A wide, B close, C side, D to camera. Drop them in
+# video/assets/harness/ as clip-NN-<a|b|c|d>.mp4. Every clip is full screen,
+# with slow push-ins and punch-ins at sentence breaks; inserts cut away or put
+# Ali in the corner. Render with --preview (the clips carry the voice).
+# Words: Ali's own (27 Nov). The harness rules shown are an example.
+title: What the flip is an AI harness?
+eyebrow: AI 101
+series: AI 101
+url: pebbleinteractive.com/articles/a2ui-and-the-future-of-interfaces
+approved: false
+scenes:
+  - { type: clip, full: true, src: /harness/line-01.mp4, focusX: 0.5, speaker: Ali, lower: { title: "Alastair Driver", subtitle: "Design engineer & AI prototyper · Pebble Interactive" }, say: "AI 101. What the flip is an AI harness?" }
+  - type: clip
+    full: true
+    src: /harness/line-02.mp4
+    focusX: 0.6
+    speaker: Ali
+    say: "Well, it's the rules and ways the model you use figures out what to do when you ask it things."
+    insert:
+      type: steps
+      at: 0.35
+      heading: An AI harness
+      steps: ["You ask for something", "The harness adds the rules", "The model works out what to do", "You get the answer"]
+  - { type: clip, full: true, src: /harness/line-03.mp4, focusX: 0.55, speaker: Ali, say: "I use Claude, mainly." }
+  - { type: clip, full: true, src: /harness/line-04.mp4, focusX: 0.55, speaker: Ali, say: "Say you ask it to make a screen that shows you some data." }
+  - { type: clip, full: true, src: /harness/line-05.mp4, focusX: 0.5, speaker: Ali, say: "It wants to know your preferences for how to display that.",
+      insert: { type: statement, text: "How should it show the data?", at: 0.4, pip: false } }
+  - type: clip
+    full: true
+    src: /harness/line-06.mp4
+    focusX: 0.58
+    speaker: Ali
+    say: "You might have a design system that uses infographics instead of charts."
+    insert:
+      type: compare
+      at: 0.3
+      heading: Your system decides
+      left: { label: "Its default", bad: true, items: ["A generic chart", "Colours it made up"] }
+      right: { label: "Your design system", items: ["Infographics, not charts", "Spreadsheets with filters"] }
+  - { type: clip, full: true, src: /harness/line-07.mp4, focusX: 0.56, speaker: Ali, say: "Or spreadsheet components with filters." }
+  - type: clip
+    full: true
+    src: /harness/line-08.mp4
+    focusX: 0.52
+    speaker: Ali
+    say: "You decide what gets shown to the user, with guidelines and specifications."
+    insert:
+      type: code
+      at: 0.35
+      heading: Rules, written down
+      filename: harness-rules.md
+      caption: An example, not a real config.
+      code: |
+        ## Showing data
+        - Summaries: use Infographic
+        - Lists: DataTable with filters
+        - Never invent colours: use tokens
+      highlight: [2, 3]
+  - { type: clip, full: true, src: /harness/line-09.mp4, focusX: 0.52, speaker: Ali, say: "With things like the new hosted AI harness from Vercel, and A2UI from Google," }
+  - { type: clip, full: true, src: /harness/line-10.mp4, focusX: 0.56, speaker: Ali, say: "we're moving towards the era of generative UI.",
+      insert: { type: statement, text: "The era of generative UI", at: 0.45, pip: false } }
+  - { type: clip, full: true, src: /harness/line-11.mp4, focusX: 0.55, speaker: Ali, say: "Check out my article on A2UI to see where the future is going.",
+      insert: { type: media, src: /og/articles/a2ui-and-the-future-of-interfaces.png, fit: contain, caption: "A2UI and the future of interfaces", at: 0.5 } }
+  - { type: end, hold: 3.5, cta: "Read the A2UI article", url: "pebbleinteractive.com/articles" }

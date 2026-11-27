@@ -7,6 +7,29 @@ draft: false
 related: [brightlocal]
 products: [advanced-design-system-audit, design-system-health-check]
 keywords: [prototyping, pull requests, design to code, Storybook, design system repository, design handoff]
+carousel:
+  hook: "Put the prototype where the code lives"
+  problem: "In a traditional handoff, the questions that matter turn up weeks after the design was agreed. By then the answers are expensive."
+  points:
+    - { icon: Blocks, title: "Made from the real system", body: "The prototype uses the actual components and tokens, not drawings of them. It sits in, or right next to, the design system." }
+    - { icon: GitPullRequest, title: "Changes arrive as pull requests", body: "Each change is a proposal: what changed and why. Nothing is merged until someone else has looked." }
+    - { icon: BookOpen, title: "Guidance lives beside components", body: "Usage notes in Storybook say when to use a component, when not to, and what to use instead." }
+    - { icon: MessageSquare, title: "Feedback comes earlier", body: "A comment on a pull request points at a particular thing, while the idea is still cheap to change." }
+  takeaways: ["Review prototypes where the code lives", "Build from real components and tokens", "Review catches parts, critique tests ideas", "Start with one real, contained flow"]
+  caption: >
+    Most design handoffs still depend on someone reading a file and guessing.
+
+    The questions that matter, like "do we have that component?" or "what happens when this list is empty?", turn up weeks after the design was agreed.
+
+    At BrightLocal we're embedded in the Product Design team. Our prototypes live in the design system repository, go through pull requests like code and carry usage guidance in Storybook. It's a way of working the in-house team now shares.
+
+    Designers get specific feedback early. Developers see design before it's a ticket. Everyone looks at the same thing, at the same time, in the same place.
+
+    It doesn't replace research or design critique. Review catches the wrong parts. Critique asks if it's the right idea.
+
+    Full article: pebbleinteractive.com/articles/prototypes-reviewed-like-code
+
+    #DesignSystems #Prototyping #Storybook #DesignHandoff
 ---
 
 The traditional handoff works like this. A designer finishes a file and shares a link. Some time later a developer opens it, measures things, and builds what they think it shows. The questions that matter, such as "do we have that component?" and "what happens when this list is empty?", turn up weeks after the design was agreed.

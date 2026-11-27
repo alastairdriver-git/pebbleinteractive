@@ -1,0 +1,9 @@
+Audit your design system properly, without hiring someone to do it.
+
+137 checks across six areas, with WCAG 2.2 references. Light, dark, high contrast and forced colours. A PDF workbook and an Excel sheet that scores as you go and puts blockers first.
+
+A team usually needs two to five working days.
+
+$29 (£24). Link in bio.
+
+#DesignSystems #DesignSystemAudit #Accessibility #A11y #WCAG #DesignTokens #DarkMode #HighContrast #ProductDesign #UXDesign #DesignOps #FrontEnd

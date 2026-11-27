@@ -13,6 +13,7 @@ export const SITE: SiteConfig = {
   tagline: "Design systems and interactive product engineering",
   email: "hello@pebbleinteractive.com",
   theme: "pebble",
+  analytics: "vercel", // Vercel Web Analytics: cookieless, no consent banner needed
 };
 
 export const NAV: NavItem[] = [

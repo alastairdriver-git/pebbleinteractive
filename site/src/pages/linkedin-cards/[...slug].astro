@@ -1,0 +1,130 @@
+---
+/* LinkedIn brand assets for the Pebble Interactive company page and Ali's
+   profile. Not linked anywhere: `pnpm og -- linkedin` screenshots each one at
+   2× into brand/linkedin/<slug>.png (sizes in scripts/og.mjs).
+   Profile copy to go with them: brand/linkedin/README.md. */
+import "@pebble/brand/tokens.css";
+
+export function getStaticPaths() {
+  // Inline: getStaticPaths is hoisted, so it can't see module constants.
+  return ["company-logo", "company-cover", "profile-banner", "intro-post", "services-post"].map((slug) => ({ params: { slug }, props: { slug } }));
+}
+const { slug } = Astro.props as { slug: string };
+
+const services = [
+  { n: "01", title: "Design systems", body: "Tokens, components and the tooling that keeps design and code in step." },
+  { n: "02", title: "AI prototyping", body: "Working prototypes on real components and real data, in hours." },
+  { n: "03", title: "Design engineering", body: "Interfaces built with the system, so what you sign off is what ships." },
+  { n: "04", title: "Front-end engineering", body: "Accessible React and Astro builds with the design system as the source of truth." },
+];
+const PEBBLE = "M60 2 C95 -3 122 18 124 48 C126 78 100 100 62 101 C26 102 -2 82 0 50 C2 20 28 7 60 2 Z";
+---
+
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<style is:global>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--pb-font, "Mona Sans"), system-ui, sans-serif; }
+  .a { position: relative; overflow: hidden; background: var(--cw-ground); color: var(--cw-text); }
+  .mark path.p { fill: var(--cw-accent); }
+  .mark rect { fill: var(--cw-ground); }
+  .blob { position: absolute; fill: var(--pb-pink); transform: rotate(-14deg); }
+  .cw-pink .blob { fill: var(--pb-ink); }
+  .h { font-weight: 680; font-variation-settings: "wdth" 115; letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; }
+  .eyebrow { font-weight: 650; font-variation-settings: "wdth" 115; color: var(--cw-accent); }
+  .muted { color: var(--cw-muted); }
+  .wordmark { display: flex; align-items: center; font-weight: 660; font-variation-settings: "wdth" 110; }
+
+  /* Square logo, 400×400. LinkedIn shows it in a rounded square, so the mark sits inside a safe margin. */
+  .logo { width: 400px; height: 400px; display: grid; place-items: center; }
+  .logo .mark { width: 240px; height: auto; }
+
+  /* Company cover, 1128×191. The logo overlaps the lower left on desktop, and phones crop the sides, so the text sits centre right. */
+  .cover { width: 1128px; height: 191px; display: flex; align-items: center; padding: 0 64px 0 260px; }
+  .cover .blob { width: 230px; right: -90px; top: -110px; }
+  .cover .h { font-size: 40px; white-space: nowrap; }
+  .cover .sub { margin-top: 12px; white-space: nowrap; font-size: 20px; font-weight: 560; font-variation-settings: "wdth" 110; }
+
+  /* Profile banner, 1584×396. The photo covers the lower left, so the text sits right of centre. */
+  .banner { width: 1584px; height: 396px; display: flex; flex-direction: column; justify-content: center; padding: 0 120px 0 640px; gap: 16px; }
+  .banner .blob { width: 520px; right: -150px; top: -230px; }
+  .banner .eyebrow { font-size: 26px; }
+  .banner .h { font-size: 68px; max-width: 13ch; }
+  .banner .sub { font-size: 24px; font-weight: 560; font-variation-settings: "wdth" 110; }
+
+  /* Feed posts, 1080×1350 (same frame as the carousels). */
+  .post { width: 1080px; height: 1350px; display: flex; flex-direction: column; padding: 96px 96px 88px; }
+  .post .blob { width: 560px; right: -170px; top: -140px; }
+  .post .top { font-size: 30px; gap: 14px; position: relative; }
+  .post .top .mark { width: 50px; height: 41px; }
+  .post .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 40px; position: relative; }
+  .post .pill { align-self: flex-start; padding: 12px 26px; border-radius: 999px; background: var(--cw-fill); color: var(--cw-fill-text); font-size: 30px; font-weight: 700; font-variation-settings: "wdth" 110; }
+  .post .h { font-size: 108px; }
+  .post .lede { font-size: 40px; line-height: 1.35; }
+  .post .url { font-size: 34px; font-weight: 650; text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 3px; }
+  .svc-post .blob { width: 440px; right: -170px; top: -200px; }
+  .svc { list-style: none; display: flex; flex-direction: column; gap: 34px; }
+  .svc li { display: grid; grid-template-columns: 96px 1fr; gap: 8px 20px; }
+  .svc .n { grid-row: span 2; font-size: 40px; font-weight: 720; color: var(--cw-accent); font-variation-settings: "wdth" 110; }
+  .svc .t { font-size: 50px; font-weight: 680; font-variation-settings: "wdth" 115; letter-spacing: -0.02em; }
+  .svc .b { font-size: 32px; line-height: 1.3; }
+</style>
+</head>
+<body>
+  {slug === "company-logo" && (
+    <div class="a cw-ink logo">
+      <svg class="mark" viewBox="0 0 125 102" aria-hidden="true"><path class="p" d={PEBBLE} /><rect x="-20" y="58" width="180" height="12" transform="rotate(-7 62 64)" /></svg>
+    </div>
+  )}
+
+  {slug === "company-cover" && (
+    <div class="a cw-ink cover">
+      <svg class="blob" viewBox="0 0 125 102" aria-hidden="true"><path d={PEBBLE} /></svg>
+      <div style="position:relative">
+        <div class="h">Design systems and AI prototyping</div>
+        <div class="sub muted">Brighton studio · Built to ship · pebbleinteractive.com</div>
+      </div>
+    </div>
+  )}
+
+  {slug === "profile-banner" && (
+    <div class="a cw-ink banner">
+      <svg class="blob" viewBox="0 0 125 102" aria-hidden="true"><path d={PEBBLE} /></svg>
+      <div class="eyebrow" style="position:relative">Brighton · Founder, Pebble Interactive</div>
+      <div class="h" style="position:relative">Design engineer and AI prototyper</div>
+      <div class="sub muted" style="position:relative">Design systems, tokens and AI prototypes that ship · pebbleinteractive.com</div>
+    </div>
+  )}
+
+  {slug === "intro-post" && (
+    <div class="a cw-ink post">
+      <svg class="blob" viewBox="0 0 125 102" aria-hidden="true"><path d={PEBBLE} /></svg>
+      <div class="top wordmark"><svg class="mark" viewBox="0 0 125 102" aria-hidden="true"><path class="p" d={PEBBLE} /><rect x="-20" y="58" width="180" height="12" transform="rotate(-7 62 64)" /></svg>Pebble Interactive</div>
+      <div class="body">
+        <span class="pill">Brighton design studio, since 2012</span>
+        <div class="h">Design systems, and the AI prototypes built on them.</div>
+        <p class="lede muted">We design and build design systems, prototypes and front-end code for fintech, healthcare and SaaS teams.</p>
+        <span class="url">pebbleinteractive.com</span>
+      </div>
+    </div>
+  )}
+
+  {slug === "services-post" && (
+    <div class="a cw-cream post svc-post">
+      <svg class="blob" viewBox="0 0 125 102" aria-hidden="true"><path d={PEBBLE} /></svg>
+      <div class="top wordmark"><svg class="mark" viewBox="0 0 125 102" aria-hidden="true"><path class="p" d={PEBBLE} /><rect x="-20" y="58" width="180" height="12" transform="rotate(-7 62 64)" /></svg>Pebble Interactive</div>
+      <div class="body">
+        <div class="h" style="font-size:84px">What we do</div>
+        <ul class="svc">
+          {services.map((s) => (<li><span class="n">{s.n}</span><span class="t">{s.title}</span><span class="b muted">{s.body}</span></li>))}
+        </ul>
+        <span class="url">pebbleinteractive.com</span>
+      </div>
+    </div>
+  )}
+</body>
+</html>

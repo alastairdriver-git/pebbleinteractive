@@ -1,0 +1,56 @@
+# Product explainer, presented by Rae (fictional co-host) in her designed voice.
+# Claims come only from the product page (site/src/content/products/token-naming-cheat-sheet.md).
+# She presents the product; no testimonials. Set approved: true (Ali) to voice it with ElevenLabs.
+title: The token naming cheat sheet
+eyebrow: Free download
+url: pebbleinteractive.com/products/token-naming-cheat-sheet
+voice: rae
+approved: false
+scenes:
+  - type: media
+    src: /characters/rae-avatar-1-front.png
+    caption: Rae, Pebble's co-host
+    say: >
+      Hiya, I'm Rae from Pebble. Quick one about naming your design tokens.
+
+  - type: statement
+    text: blue-500 tells you what. Not when.
+    say: >
+      A token called blue five hundred tells people what a colour is, not when to use it.
+      So they pick the wrong one. And AI tools just guess.
+
+  - type: media
+    src: /characters/rae-avatar-5-shocked.png
+    caption: Every. Single. Time.
+    say: >
+      Which is how you end up with three slightly different greys on one screen.
+
+  - type: steps
+    heading: What's on the cheat sheet
+    steps:
+      - The three tiers at a glance
+      - One naming pattern
+      - Real purpose names to borrow
+      - Do and don't pairs, and modes
+    say: >
+      So Ali made a one-page cheat sheet. The three tiers at a glance. One naming pattern
+      for the whole system. Real purpose names you can borrow. And do and don't pairs,
+      including how modes work without new names.
+
+  - type: media
+    src: /products/token-naming-cheat-sheet/page-1.png
+    caption: One page. Pin it next to your desk.
+    say: >
+      It's one page. Pin it next to your desk.
+
+  - type: media
+    src: /characters/rae-avatar-4-laughing.png
+    caption: Free download
+    say: >
+      And it's free. Name the job, not the colour.
+
+  - type: end
+    cta: Get the free cheat sheet
+    url: pebbleinteractive.com/products
+    say: >
+      Grab it at pebbleinteractive dot com, slash products.

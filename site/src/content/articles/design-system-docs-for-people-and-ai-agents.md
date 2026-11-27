@@ -7,6 +7,41 @@ draft: false
 related: [brightlocal]
 products: [design-system-mcp-guide, mcp-for-designers]
 keywords: [design system documentation, AI agents, Storybook, usage guidance, design tokens, AI in design]
+carousel:
+  hook: "Your design system docs now have a second reader"
+  problem: "AI tools read every word, take it literally and never ask. If the answer isn't written down, they make one up, confidently."
+  points:
+    - { icon: Bot, title: "Agents fill gaps, confidently", body: "Without guidance, AI tools invent components, use raw values and pick the wrong variant. That isn't carelessness. The gaps are in the documentation." }
+    - { icon: BookOpen, title: "Write down judgement, not just inventory", body: "When to use a modal or a new page. Why one primary action per view. That knowledge mostly lives in people's heads." }
+    - { icon: FileText, title: "Same questions, same order", body: "Each component page covers what it's for, when to use it, when not to and what instead, plus a correct example and a common mistake." }
+    - { icon: ListChecks, title: "Test it like a new starter", body: "Give a tool the docs and a realistic task. Every mistake points to a gap. Fix the documentation, not the output." }
+  takeaways: ["Assume a literal reader that can't ask", "Write down when, when not, what instead", "Plain text, beside the code", "One source for both readers"]
+  caption: >
+    Your design system documentation has a second reader now.
+
+
+    A person skims, looks at the pictures and asks a colleague when something's
+    unclear. An AI agent reads every word, takes it literally and never asks. If the
+    answer isn't written down, it makes one up.
+
+
+    So it invents components, uses raw hex values and puts three primary buttons on
+    one screen. That isn't the tool being careless. It's filling gaps in the docs.
+
+
+    The fix is to write down the judgement that usually lives in people's heads: when
+    to use a component, when not to, and what to use instead. Keep it in plain text
+    beside the code, then test it by giving a tool a real task.
+
+
+    And keep one set of docs, not two. What agents need is what people always wanted
+    from design system docs too.
+
+
+    Full article: pebbleinteractive.com/articles/design-system-docs-for-people-and-ai-agents
+
+
+    #DesignSystems #Documentation #AIinDesign #Storybook
 ---
 
 Design system documentation used to have one kind of reader: a designer or developer with a question. Now it has two. AI tools read it as well, every time someone asks them to build a screen.

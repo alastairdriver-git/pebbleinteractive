@@ -1,0 +1,13 @@
+At BrightLocal, our prototypes go through pull requests, the same as production code.
+
+BrightLocal, a UK local SEO platform, is rebuilding its product. It keeps businesses' listings, rankings and reviews in step across Google, Apple Maps, Bing, Facebook, Yelp and data aggregators, and its product teams needed to test new directions before committing engineering time.
+
+We're embedded in the Product Design team. Working from requirement documents, an expert UX audit and BrightLocal's own design system, we've built working prototypes across the product, from listings and Location Manager to reviews.
+
+Those prototypes are reviewed like code in the design system repository, with usage guidance written into Storybook. We're also making the design system docs work for people and AI agents alike.
+
+So far: clear recommendations the product team could act on, and a way of working the in-house team now shares.
+
+pebbleinteractive.com/work/brightlocal
+
+#DesignSystems #AIPrototyping #Storybook #ProductDesign

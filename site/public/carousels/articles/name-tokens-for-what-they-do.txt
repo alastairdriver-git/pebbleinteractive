@@ -1,0 +1,13 @@
+A token called blue-500 tells you what a colour is. It doesn't tell you when to use it.
+
+So everyone building a screen decides for themselves. Some pick grey-500 for secondary text, some pick grey-600. Nobody is wrong, because the system never said.
+
+Then dark mode arrives, and either the name becomes a lie or every component needs a condition to swap it.
+
+Purpose names fix this. color.text.subtle makes the decision once, in the token, and stays true in light, dark and high contrast. At Pocket Films, one token foundation carried light, dark and brand themes across the iOS app, provider platform and admin.
+
+Purpose names help AI tools too. A tool can find color.text.danger by meaning. It can't do that with red-600.
+
+How to name tokens, with a pattern and a safe way to rename: pebbleinteractive.com/articles/name-tokens-for-what-they-do
+
+#DesignTokens #DesignSystems #DarkMode #AIinDesign

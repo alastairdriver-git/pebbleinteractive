@@ -1,0 +1,21 @@
+figures:
+  - id: breaks-and-fixes
+    type: comparison
+    eyebrow: Forced colours mode
+    title: What breaks, and the fix
+    left:
+      label: What breaks
+      items: [Background-only states, Box-shadow focus rings, Fill-only buttons, Custom checkboxes, Icons as images]
+    right:
+      label: The fix
+      items: [A border or icon as well, Outline for focus, A transparent border, Native input or Highlight, currentColor in SVG]
+  - id: how-to-test
+    type: steps
+    tone: light
+    eyebrow: Forced colours mode
+    title: How to test forced colours
+    items:
+      - { label: Emulate it in dev tools, note: On every change }
+      - { label: Turn on a contrast theme, note: Once a release }
+      - { label: Try a dark and a light theme, note: Night sky and Desert }
+      - { label: Keyboard through key flows, note: Focus and states }

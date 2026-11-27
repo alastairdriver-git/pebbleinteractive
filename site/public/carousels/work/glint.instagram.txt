@@ -1,0 +1,9 @@
+Real market prices behind every chart.
+
+Glint, a gold and silver payments platform with its own Mastercard, is launching business accounts in the UK and US. We designed and prototyped the business portal with real market data, built onboarding from the compliance spec, and brought its design system into code.
+
+Now Glint has a working product to show partners.
+
+Link in bio.
+
+#CaseStudy #Fintech #FintechDesign #AIPrototyping #Prototyping #DesignSystems #ProductDesign #UXDesign #UIDesign #Onboarding #KYB #DesignEngineering

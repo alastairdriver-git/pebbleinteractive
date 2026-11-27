@@ -1,0 +1,11 @@
+blue-500 tells you what a colour is. Not when to use it.
+
+So everyone decides for themselves, and dark mode turns the name into a lie.
+
+Purpose names fix it. color.text.subtle makes the decision once and stays true in light, dark and high contrast.
+
+AI tools benefit too: they can find color.text.danger by meaning. They can't with red-600.
+
+Link in bio.
+
+#DesignTokens #DesignSystems #DarkMode #UIDesign #UXDesign #ProductDesign #FrontEnd #CSS #Figma #FigmaVariables #AIDesign #DesignEngineering

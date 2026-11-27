@@ -1,0 +1,9 @@
+One tier of tokens works until the first theme.
+
+A free 9-page guide to structuring and naming design tokens. Sort your colours into primitive, semantic and component tiers, name them for what they do, and add dark mode without renaming anything.
+
+It ends with a 10-point audit you can run this week.
+
+Link in bio.
+
+#DesignTokens #DesignSystems #DarkMode #UIDesign #UXDesign #ProductDesign #FrontEnd #CSS #Theming #DTCG #FreeResource #DesignEngineering

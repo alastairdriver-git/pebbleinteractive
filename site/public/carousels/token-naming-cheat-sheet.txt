@@ -1,0 +1,11 @@
+Token names like blue-500 tell people what a colour is, not when to use it.
+
+So they pick the wrong one, and AI tools guess.
+
+The token naming cheat sheet puts the fix on one page. The three tiers at a glance. One naming pattern for the whole system. A list of real purpose names you can borrow. Do and don't pairs that show the difference a good name makes. And how modes work without new names.
+
+It's for anyone naming or reviewing design tokens: designers, design system leads and front-end engineers. Print it and pin it next to your desk.
+
+It's free, a one-page PDF: pebbleinteractive.com/products/token-naming-cheat-sheet
+
+#DesignTokens #DesignSystems #UIDesign #FrontEnd

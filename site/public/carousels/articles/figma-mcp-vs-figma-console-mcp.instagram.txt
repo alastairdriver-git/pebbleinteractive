@@ -1,0 +1,11 @@
+Two Figma MCP servers. We use both.
+
+Figma's official server gives an AI tool design context: layout, variables and the code components a frame maps to.
+
+Southleft's Console MCP looks after the system itself: variables in batches, token syncs, health audits and Figma-to-code parity.
+
+Both can now write to Figma, so try writes on a copy first.
+
+Link in bio.
+
+#Figma #MCP #FigmaMCP #DesignSystems #DesignTokens #AIDesign #AITools #ClaudeCode #UIDesign #ProductDesign #DesignOps #DesignEngineering

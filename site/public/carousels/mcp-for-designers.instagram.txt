@@ -1,0 +1,9 @@
+MCP, explained for designers, not engineers.
+
+A free 7-page guide: what MCP is in plain words, then a 30-minute walkthrough connecting Figma to Claude Code or Cursor and building a screen from one of your own frames.
+
+Plus a starter AGENTS.md and a checklist. No coding needed, and nothing changes your real files.
+
+Link in bio.
+
+#MCP #Figma #FigmaMCP #ClaudeCode #Cursor #AIDesign #AITools #DesignSystems #ProductDesign #UIDesign #UXDesign #FreeResource

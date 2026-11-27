@@ -27,6 +27,8 @@ export interface SiteConfig {
   address?: string;
   bookingUrl?: string;
   bookingLabel?: string; // CTA label, defaults to "Book now"
+  /** Cookieless page analytics. "vercel" = Vercel Web Analytics (enable it in the Vercel dashboard too). */
+  analytics?: "vercel";
   voucherUrl?: string;
   newsletterUrl?: string;
   mapUrl?: string;

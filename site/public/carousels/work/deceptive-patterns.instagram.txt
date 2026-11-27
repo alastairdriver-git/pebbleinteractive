@@ -1,0 +1,7 @@
+Dr Harry Brignull coined "deceptive patterns" in 2010. We built the site that brings his work together.
+
+His book, more than 800 real-world examples and the legal cases, all in structured, cross-linked records. Built in Webflow, with content in Airtable synced through Whalesync, so one update flows through with every link intact.
+
+Link in bio.
+
+#CaseStudy #DeceptivePatterns #DarkPatterns #DesignEthics #UXDesign #Webflow #Airtable #Whalesync #WebDesign #CMS #ContentDesign #EthicalDesign

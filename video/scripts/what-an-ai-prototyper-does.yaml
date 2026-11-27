@@ -1,0 +1,66 @@
+# DRAFT ARTICLE: site/src/content/articles/what-an-ai-prototyper-does.md
+# is still draft: true. Publish it before this video goes out, or the url 404s.
+# Video script for the article of the same name. Headless: real Glint and
+# BrightLocal case-study screens (the ones the article uses) plus steps.
+# Everything here is from the article.
+# Edit freely, then set approved: true (Ali only).
+title: What an AI prototyper actually does
+eyebrow: AI in the design process
+url: pebbleinteractive.com/articles/what-an-ai-prototyper-does
+approved: false
+scenes:
+  - type: title
+    eyebrow: AI in the design process
+    kicker: Pebble Interactive
+    title: AI prototyping is mostly not prompting
+    say: >
+      An AI prototyper makes working prototypes with AI tools.
+      But most of the job happens before and after the prompt.
+
+  - type: statement
+    text: A picture of a product
+    say: >
+      Type a prompt into a generator and you get a screen that looks finished.
+      Spacing that's nearly yours, a component nobody has built, a table of round numbers.
+      Nobody can build it as it stands.
+
+  - type: points
+    heading: Before the prompt
+    points:
+      - Tokens named by purpose
+      - Real components
+      - Docs a tool can read
+    say: >
+      So first, set up a design system the tools can use. Tokens named for what they do,
+      a library of real components, and written guidance on when to use each one.
+      Then the tool builds screens from known parts.
+
+  - type: media
+    src: /work/glint/gl-wallets.png
+    caption: Glint's business portal, priced with real market data.
+    say: >
+      Then the data. For Glint, every price and chart in the business portal prototype came from real, public market data.
+      That made it credible enough to show partners before anything was built.
+
+  - type: steps
+    heading: After the prompt
+    steps:
+      - Edit against the brief
+      - Review it like code
+      - Write repeated fixes into the system
+    say: >
+      After generating, the real work starts. Edit every screen against the brief, not by taste.
+      Get it reviewed like code. And when the same fix comes up three times, write it into the system.
+
+  - type: media
+    src: /work/brightlocal/bl-screen-map.jpg
+    caption: BrightLocal prototypes cover whole flows, reviewed in pull requests.
+    say: >
+      At BrightLocal, prototypes sit in the design system repository and go through pull requests,
+      with usage guidance in Storybook. Developers spot anything new before it's built.
+
+  - type: end
+    cta: Read the full article
+    url: pebbleinteractive.com/articles
+    say: >
+      The prompt is the smallest part. Read what the role involves day to day at pebbleinteractive dot com.

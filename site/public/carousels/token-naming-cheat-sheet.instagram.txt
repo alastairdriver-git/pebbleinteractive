@@ -1,0 +1,9 @@
+blue-500 or color.text.subtle?
+
+One tells people what a colour is. The other tells them when to use it.
+
+A free one-page cheat sheet: the three tiers, one naming pattern, real purpose names to borrow, do and don't pairs, and how modes work without new names.
+
+Pin it next to your desk. Link in bio.
+
+#DesignTokens #DesignSystems #TokenNaming #UIDesign #UXDesign #ProductDesign #FrontEnd #CSS #FigmaVariables #CheatSheet #FreeResource #DesignEngineering

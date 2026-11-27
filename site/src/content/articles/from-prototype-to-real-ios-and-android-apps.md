@@ -7,6 +7,42 @@ draft: false
 related: [glint, pocket-films]
 products: [design-tokens-guide, design-tokens-starter-guide, token-naming-cheat-sheet]
 keywords: [native apps, SwiftUI, Jetpack Compose, design tokens, iOS and Android design system, AI coding tools]
+carousel:
+  hook: "Native apps aren't a port of the web"
+  problem: "A web prototype can make native apps seem like a formality. Treat them as a port and the apps feel slightly foreign on both platforms."
+  points:
+    - { icon: Layers, title: "One source of tokens", body: "Keep tokens in a neutral format like JSON and generate CSS, Swift and Kotlin from it. Nobody changes a colour inside an app." }
+    - { icon: Smartphone, title: "Parity, not identical components", body: "Each platform has the same components with the same names, variants and meaning. They share the contract, not the pixels." }
+    - { icon: Workflow, title: "Prototype flows on the web", body: "Settle the flow, content, data and awkward cases where it's cheap. Build a small native slice to judge gestures, keyboard and performance." }
+    - { icon: Eye, title: "Where a person must check", body: "Accessibility with VoiceOver and TalkBack, platform conventions, store rules, regulated content and real devices. Don't take generated code on trust." }
+  takeaways: ["One token source for every platform", "Share the contract, not the pixels", "Settle flows on the web first", "People check accessibility and conventions"]
+  caption: >
+    A web prototype can feel so close to finished that the native apps seem like a
+    formality. They aren't.
+
+
+    iOS and Android have their own languages, conventions and gatekeepers. Treat them
+    as a port of the web and the apps feel slightly foreign on both.
+
+
+    What a design system and a good prototype can do is remove most of the guesswork.
+    Keep tokens in one neutral source and generate Swift, Kotlin and CSS from it.
+    Agree component names and variants across platforms. Settle the flow, content and
+    data on the web, where it's cheap.
+
+
+    AI coding tools help with the mechanical parts. A person still has to check
+    accessibility with VoiceOver and TalkBack, platform conventions and store rules.
+
+
+    At Pocket Films, one token foundation fed the iOS app, the provider platform and
+    the admin.
+
+
+    More in the full article: pebbleinteractive.com/articles/from-prototype-to-real-ios-and-android-apps
+
+
+    #DesignSystems #SwiftUI #JetpackCompose #DesignTokens #MobileDesign
 ---
 
 A web prototype can feel so close to a finished product that the native apps seem like a formality. They aren't. iOS and Android have their own languages, their own conventions and their own gatekeepers, and a team that treats them as a port of the web version usually ends up with apps that feel slightly foreign on both.

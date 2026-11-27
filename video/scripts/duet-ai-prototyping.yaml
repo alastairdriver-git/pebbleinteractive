@@ -1,0 +1,31 @@
+# Duet 2: Ali × Rae, "Plausible. Not usable." From the article
+# why-ai-prototyping-needs-a-design-system. Clips from ElevenLabs Avatars go in
+# video/assets/duet-02/ as duet-NN-ali.mp4 / duet-NN-rae.mp4. Render with
+# `pnpm video duet-ai-prototyping --preview` (the clips carry the voices).
+title: Plausible. Not usable.
+eyebrow: Ali × Rae
+url: pebbleinteractive.com/articles/why-ai-prototyping-needs-a-design-system
+approved: false
+scenes:
+  - { type: clip, src: /duet-02/duet-01-ali.mp4, speaker: Ali, say: "AI can make a whole screen in seconds now.",
+      insert: { type: statement, text: "Seconds.", at: 0.5, pip: false } }
+  - { type: clip, src: /duet-02/duet-02-rae.mp4, speaker: Rae, say: "And then spend the rest of the afternoon being slightly wrong." }
+  - { type: clip, src: /duet-02/duet-03-ali.mp4, speaker: Ali, say: "That's the thing. It looks plausible. The spacing's nearly yours. The buttons are a slightly different shape.",
+      insert: { type: statement, text: "Nearly yours.", at: 0.5 } }
+  - { type: clip, src: /duet-02/duet-04-rae.mp4, speaker: Rae, say: "There's a colour you've never used, a toggle with no label, and a button that says Submit-ish.",
+      insert: { type: statement, text: "[ Submit-ish ]", at: 0.6, pip: false } }
+  - { type: clip, src: /duet-02/duet-05-ali.mp4, speaker: Ali, say: "Each one's small. Together, it can't ship." }
+  - { type: clip, src: /duet-02/duet-06-rae.mp4, speaker: Rae, say: "Plausible. Not usable. Put it on a mug.",
+      insert: { type: statement, text: "Plausible ≠ usable", at: 0.15, pip: false } }
+  - { type: clip, src: /duet-02/duet-07-ali.mp4, speaker: Ali, say: "So give the AI your design system. Tokens limit the choices. Components replace invention. And the guidance carries the judgement it can't guess.",
+      insert: { type: steps, heading: "Give it your system", steps: ["Tokens limit the choices", "Components replace invention", "Guidance carries judgement"], at: 0.25 } }
+  - { type: clip, src: /duet-02/duet-08-rae.mp4, speaker: Rae, say: "Basically, stop letting it freestyle." }
+  - { type: clip, src: /duet-02/duet-09-ali.mp4, speaker: Ali, say: "At BrightLocal, our prototypes live in the design system repo and go through pull requests, like code. Developers can see which components a design uses before anything's built.",
+      insert: { type: media, src: /work/brightlocal/bl-screen-map.jpg, caption: "BrightLocal: prototypes reviewed like code.", at: 0.3 } }
+  - { type: clip, src: /duet-02/duet-10-rae.mp4, speaker: Rae, say: "Name tokens by purpose. Document when to use things, not just how. And keep Figma and code in step.",
+      insert: { type: steps, heading: "Make it AI-ready", steps: ["Name tokens by purpose", "Document when, not just how", "Keep Figma and code in step"], at: 0.15 } }
+  - { type: clip, src: /duet-02/duet-11-ali.mp4, speaker: Ali, say: "Because when options are cheap, judgement is what's scarce.",
+      insert: { type: statement, text: "Cheap options. Scarce judgement.", at: 0.45, pip: false } }
+  - { type: clip, src: /duet-02/duet-12-rae.mp4, speaker: Rae, say: "Which is a fancy way of saying: put it in the system." }
+  - { type: clip, src: /duet-02/duet-13-ali.mp4, speaker: Ali, say: "Not on the screen. The full article's at pebbleinteractive dot com." }
+  - { type: end, hold: 3.5, cta: "Read the full article", url: "pebbleinteractive.com/articles" }

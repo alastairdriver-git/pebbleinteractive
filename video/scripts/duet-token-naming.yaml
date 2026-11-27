@@ -1,0 +1,109 @@
+# Duet: Ali × Rae, "Name the job, not the colour". Built from ElevenLabs
+# Avatar clips in video/assets/duet/ (each clip carries its own voice; no TTS
+# here, so render with `pnpm video duet-token-naming --preview`). Inserts cut
+# in over the second part of a line while the speaker keeps talking in a
+# corner (L-cut). Facts from the token naming article and cheat sheet page.
+title: Name the job, not the colour
+eyebrow: Ali × Rae
+url: pebbleinteractive.com/products/token-naming-cheat-sheet
+approved: false
+scenes:
+  - type: clip
+    src: /duet/duet-01-ali.mp4
+    speaker: Ali
+    say: Quick question for anyone with a design system. What does a token called blue five hundred tell you?
+    insert: { type: statement, text: "blue-500?", at: 0.55, pip: false }
+
+  - type: clip
+    src: /duet/duet-02-rae.mp4
+    speaker: Rae
+    say: That it's blue. And that there are at least four hundred and ninety-nine others to choose from.
+
+  - type: clip
+    src: /duet/duet-03-ali.mp4
+    speaker: Ali
+    say: Exactly. It tells you what the colour is, not when to use it. So everyone picks a slightly different one.
+    insert:
+      type: code
+      at: 0.45
+      heading: Secondary text, three ways
+      filename: button.css
+      code: |
+        .meta    { color: var(--grey-400); }
+        .caption { color: var(--grey-500); }
+        .hint    { color: var(--grey-600); }
+      highlight: [1, 2, 3]
+
+  - type: clip
+    src: /duet/duet-04-rae.mp4
+    speaker: Rae
+    say: And then dark mode turns up and the name's lying to you.
+    insert: { type: media, src: /captures/high-contrast-light-and-dark.mp4, caption: "Same names, new values.", fit: contain, at: 0.3, pip: false }
+
+  - type: clip
+    src: /duet/duet-05-ali.mp4
+    speaker: Ali
+    say: So we name the job instead. color dot text dot subtle. color dot action dot primary. The decision lives in the token, once.
+    insert:
+      type: code
+      at: 0.3
+      heading: Name the job
+      filename: tokens.json
+      code: |
+        "teal": { "600": { "$value": "#0f6e6b" } },
+        "action": {
+          "primary": {
+            "$value": "{color.teal.600}"
+          }
+        }
+      highlight: [3, 4]
+
+  - type: clip
+    src: /duet/duet-06-rae.mp4
+    speaker: Rae
+    say: Three tiers, then. Primitives for the raw values, semantic names for the job, and component tokens only when one part needs to change on its own.
+    insert:
+      type: steps
+      at: 0.2
+      heading: Three tiers
+      steps:
+        - "Primitive: the raw value"
+        - "Semantic: the job"
+        - "Component: only when needed"
+
+  - type: clip
+    src: /duet/duet-07-ali.mp4
+    speaker: Ali
+    say: And it helps AI tools too. Ask for error text and it can find color dot text dot danger by name. It can't find red six hundred by meaning.
+    insert:
+      type: code
+      at: 0.35
+      heading: Findable by name
+      filename: ask.txt
+      code: |
+        "the colour for error text"
+        ✓ color.text.danger
+        ✗ red-600
+      highlight: [2]
+
+  - type: clip
+    src: /duet/duet-08-rae.mp4
+    speaker: Rae
+    say: Which is why Ali put the whole thing on one page. Tiers, the naming pattern, real purpose names you can borrow, and do and don't pairs.
+    insert: { type: media, src: /products/token-naming-cheat-sheet/page-1.png, caption: "The token naming cheat sheet", fit: contain, at: 0.3, pip: false }
+
+  - type: clip
+    src: /duet/duet-09-ali.mp4
+    speaker: Ali
+    say: It's free. One page, pin it next to your desk.
+    insert: { type: media, src: /products/token-naming-cheat-sheet/hero.png, caption: "Free download", fit: contain, at: 0.35 }
+
+  - type: clip
+    src: /duet/duet-10-rae.mp4
+    speaker: Rae
+    say: Name the job, not the colour. Link's at pebbleinteractive dot com.
+
+  - type: end
+    hold: 3.5
+    cta: Get the free cheat sheet
+    url: pebbleinteractive.com/products

@@ -1,0 +1,21 @@
+figures:
+  - id: generator-vs-prototyper
+    type: comparison
+    eyebrow: AI prototyping
+    title: Prompting a generator, or AI prototyping
+    left:
+      label: Prompting a generator
+      items: [Invented components, "Spacing that's nearly yours", Placeholder data, Reviewed by eye]
+    right:
+      label: AI prototyping
+      items: [Your components and tokens, Real or realistic data, Edited against the brief, Reviewed like code]
+  - id: ai-prototyping-loop
+    type: flow
+    tone: light
+    eyebrow: What an AI prototyper does
+    title: The work around the prompt
+    items:
+      - { label: Set up the system, note: "Tokens, components, real data" }
+      - { label: Generate and edit, note: "Against the brief, not by taste" }
+      - { label: Review like code, note: Pull requests and Storybook }
+      - { label: Fix the system, note: So the next screen starts better }

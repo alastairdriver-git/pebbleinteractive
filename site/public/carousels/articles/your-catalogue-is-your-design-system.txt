@@ -1,0 +1,11 @@
+With A2UI 1.0, an agent can only place components your app lists in its catalogue.
+
+That makes the catalogue the limit of every screen an agent will ever compose for you. Choosing what goes in it is a product decision, and it belongs with the people who look after the design system.
+
+Our catalogue has 15 components, built on Grade and themed with Pebble's tokens. When an agent composes a surface from it, it can't choose a colour, a font or a spacing value, because the catalogue gives it no way to.
+
+The article covers how we chose our components, shaped their properties, version the catalogue and decide who owns it.
+
+pebbleinteractive.com/articles/your-catalogue-is-your-design-system
+
+#A2UI #GenerativeUI #AIAgents #DesignSystems

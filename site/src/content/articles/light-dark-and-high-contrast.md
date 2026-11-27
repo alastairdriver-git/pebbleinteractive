@@ -7,6 +7,44 @@ draft: false
 related: []
 products: [advanced-design-system-audit, design-system-health-check]
 keywords: [dark mode accessibility, high contrast mode, forced colors, prefers-contrast, Windows contrast themes, WCAG 2.2 contrast, focus indicators, design tokens, theming, accessibility testing]
+carousel:
+  hook: "Test every theme, not just the default"
+  problem: "Most teams check contrast, focus and states in the light theme and assume the rest will follow. Dark mode and high-contrast modes break in predictable ways."
+  points:
+    - { icon: Moon, title: "Dark mode drops contrast", body: "Secondary text that passes on white often fails on near-black. Pale borders fade, and shadows do little on a dark background." }
+    - { icon: Contrast, title: "Forced colours removes shadows", body: "Windows contrast themes set box-shadow to none. Focus rings built from shadows vanish, and colour-only states become identical." }
+    - { icon: Layers, title: "One name, a value per mode", body: "Components never ask which theme they're in. Choose dark values rather than inverting, and make high contrast a real mode." }
+    - { icon: Eye, title: "Six checks, once per theme", body: "Text contrast, control boundaries, the focus ring, states without colour, icons and images, and anything that has simply gone." }
+  takeaways: ["Every token has a value per mode", "Focus uses outline, not box-shadow alone", "No state relies on colour alone", "Emulate on every change, test each release"]
+  caption: >
+    Most teams test the light theme and assume the rest will follow. They don't.
+
+
+    Dark mode lowers the contrast of secondary text. Increased-contrast settings
+    expose faint borders. Windows forced colours removes box shadows, and takes focus
+    rings and selected states with them.
+
+
+    The failures are predictable, so a few minutes per theme catches most of them.
+
+
+    The fix starts in the tokens. Give each purpose-named token its own value in
+    light, dark and high contrast, so components never need to know which theme
+    they're in. Give components a real border and an outline for focus, so the
+    browser has something to colour.
+
+
+    Then do the same short pass in every mode, with browser emulation on each change
+    and real operating system settings each release.
+
+
+    If a theme is in the settings menu, someone is relying on it.
+
+
+    Full checklist: pebbleinteractive.com/articles/light-dark-and-high-contrast
+
+
+    #Accessibility #DesignSystems #DarkMode #DesignTokens #a11y
 ---
 
 Test every theme your product supports, not just the default. Most teams check contrast, focus and states in the light theme and assume dark mode and high-contrast modes will follow. They don't. Dark mode lowers the contrast of secondary text, increased-contrast settings expose faint borders, and Windows forced colours removes box shadows and background images, taking focus rings and selected states with them. Each mode needs its own token values and its own pass of checks.

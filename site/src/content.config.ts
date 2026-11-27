@@ -74,6 +74,18 @@ const articles = defineCollection({
     imageAlt: z.string().optional(),
     ogImage: z.string().optional(),
     keywords: z.array(z.string()).default([]),
+    // LinkedIn carousel (1080×1350 PDF document post) and its post copy.
+    // Rendered by src/pages/carousel-cards, printed by `pnpm og -- carousels`
+    // into public/carousels/articles/<slug>.pdf. Copy must come from the article.
+    carousel: z
+      .object({
+        hook: z.string().optional(), // slide 1; defaults to the title
+        problem: z.string(),
+        points: z.array(z.object({ icon: z.string(), title: z.string(), body: z.string() })).min(2).max(4), // icon = lucide name
+        takeaways: z.array(z.string()).min(3).max(4),
+        caption: z.string().optional(), // LinkedIn post text to go with the PDF
+      })
+      .optional(),
   }),
 });
 

@@ -7,6 +7,29 @@ draft: false
 related: [pocket-films]
 products: [design-tokens-guide, design-tokens-starter-guide, token-naming-cheat-sheet]
 keywords: [design tokens, multi-platform design system, iOS design system, theming, dark mode, design systems]
+carousel:
+  hook: "Three platforms shouldn't mean three design systems"
+  problem: "Most multi-platform products drift into two blues, two type scales and two ideas of medium spacing. Each difference is small, but together they double the cost of every change."
+  points:
+    - { icon: Tag, title: "Name colours by purpose", body: "Call them surface, text, accent and danger, not blue-500. A purpose name works in light, dark and brand themes." }
+    - { icon: Layers, title: "Share the foundations", body: "Colour, type, spacing, shape, meaning and names should be the same on every platform, with no exceptions." }
+    - { icon: Smartphone, title: "Let platform conventions differ", body: "Navigation, density, platform controls, input and text size settings can follow each platform. If a difference comes from how it's used, keep it." }
+    - { icon: Moon, title: "Themes come free if set early", body: "With purpose-named tokens, a theme is a second set of values for the same names. Dark mode becomes mostly a table of values." }
+  takeaways: ["Make the basic decisions once", "Name tokens for what they do", "Share foundations, let conventions differ", "Fix drift one platform at a time"]
+  caption: >
+    Most products with more than one platform end up with more than one design system. Nobody chooses it.
+
+    The app team needs a button on Monday, the web team needs one on Wednesday, and by the end of the quarter there are two blues and two type scales.
+
+    At Pocket Films we led design from the start, so we built a single token foundation that the iOS app, the provider platform and the admin all inherit, with light, dark and brand themes.
+
+    The test I keep coming back to: if a difference comes from how the platform is used, keep it. If it comes from two teams not talking, remove it.
+
+    The full article covers what to share, what to let diverge and where to begin if you already have drift.
+
+    pebbleinteractive.com/articles/one-token-foundation-three-platforms
+
+    #DesignSystems #DesignTokens #ProductDesign #iOSDesign
 ---
 
 Most products with more than one platform end up with more than one design system. Nobody chooses that. The app team needs a button on Monday, the web team needs one on Wednesday, and by the end of the quarter there are two blues, two type scales and two ideas of what "medium spacing" means.

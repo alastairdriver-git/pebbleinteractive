@@ -1,0 +1,13 @@
+Most design systems don't fail all at once. They drift.
+
+One near-copy component and one raw hex value at a time, until nobody trusts them. By the time it's obvious, it's expensive.
+
+So I've made a one-page health check you can run with your team in fifteen minutes. Twenty-four questions across six areas: tokens, components, documentation, accessibility, adoption and AI readiness, each scored 0, 1 or 2.
+
+Add up the score and you'll see where your system is strong, where it's drifting and which area to fix first. A scoring guide with three bands tells you what to do next. Run it again each quarter and compare.
+
+The disagreements are where the insight is.
+
+It's free: pebbleinteractive.com/products/design-system-health-check
+
+#DesignSystems #DesignTokens #Accessibility #ProductDesign

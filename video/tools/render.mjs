@@ -37,7 +37,7 @@ if (manifest.scenes.length !== script.scenes.length) {
 // Copy the images and videos the script uses into public/site/. A src is
 // looked up in video/assets first (video-only media), then the site's public/.
 const { access } = await import("node:fs/promises");
-for (const s of script.scenes) {
+for (const s of script.scenes.flatMap((x) => [x, x.insert].filter(Boolean))) {
   if (!s.src) continue;
   const to = join(root, "public", "site", s.src);
   await mkdir(dirname(to), { recursive: true });
@@ -54,7 +54,7 @@ const propsFile = join(out, `${slug}.props.json`);
 await writeFile(
   propsFile,
   JSON.stringify({
-    meta: { title: script.title, eyebrow: script.eyebrow, url: script.url },
+    meta: { title: script.title, eyebrow: script.eyebrow, url: script.url, series: script.series },
     scenes: script.scenes,
     voice: manifest.scenes,
     mode: manifest.mode,

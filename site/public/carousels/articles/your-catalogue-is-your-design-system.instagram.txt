@@ -1,0 +1,9 @@
+An agent can only use the components you give it.
+
+With A2UI 1.0, the catalogue is the limit of every screen an agent will compose for you. Choosing what goes in it is a product decision.
+
+Our catalogue has 15 components, built on Grade and themed with Pebble's tokens. An agent using it can't choose a colour, font or spacing value. There's no way to.
+
+Link in bio.
+
+#A2UI #GenerativeUI #AIAgents #DesignSystems #DesignTokens #ComponentLibrary #UIDesign #ProductDesign #FrontEnd #AIDesign #DesignEngineering #DesignOps

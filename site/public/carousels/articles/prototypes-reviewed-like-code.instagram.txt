@@ -1,0 +1,11 @@
+What if a design went through a pull request?
+
+At BrightLocal our prototypes live in the design system repository, go through review like code and carry usage guidance in Storybook.
+
+Designers get specific feedback early. Developers see design before it's a ticket. Everyone looks at the same thing, in the same place.
+
+Review catches the wrong parts. Critique still asks if it's the right idea.
+
+Link in bio.
+
+#DesignSystems #Prototyping #Storybook #DesignHandoff #GitHub #CodeReview #ProductDesign #UXDesign #FrontEnd #DesignEngineering #DesignOps #UIDesign

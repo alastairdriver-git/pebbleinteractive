@@ -1,0 +1,9 @@
+Three financial institutions. Four countries. One design system.
+
+We established Keystone at Smart Pension: tokens, Figma libraries and a React front end, now live in four countries, including right-to-left languages.
+
+The platform serves over a million savers and £10 billion of assets. Campaigns A/B tested on small cohorts increased user engagement by 24%.
+
+Link in bio.
+
+#CaseStudy #DesignSystems #DesignTokens #Fintech #FintechDesign #Pensions #ProductDesign #UXDesign #UIDesign #React #Figma #DesignEngineering

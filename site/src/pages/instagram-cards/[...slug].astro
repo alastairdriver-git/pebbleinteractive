@@ -1,0 +1,52 @@
+---
+/* Instagram Story highlight covers (1080×1920) and profile picture. Not linked
+   anywhere: `pnpm build && node scripts/og.mjs instagram` screenshots them at 1×
+   into brand/instagram/<slug>.png. Instagram crops highlight covers to a centred
+   circle, so the mark sits in the middle with a wide safe margin. */
+import * as Icons from "lucide-react";
+import "@pebble/brand/tokens.css";
+
+export function getStaticPaths() {
+  // Inline: getStaticPaths is hoisted, so it can't see module constants.
+  return [
+    { slug: "highlight-work", icon: "Briefcase", cw: "ink" },
+    { slug: "highlight-articles", icon: "FileText", cw: "pink" },
+    { slug: "highlight-products", icon: "Package", cw: "mint" },
+    { slug: "highlight-studio", icon: "Sparkles", cw: "cream" },
+    { slug: "profile", icon: "", cw: "ink" },
+  ].map((p) => ({ params: { slug: p.slug }, props: p }));
+}
+const { slug, icon, cw } = Astro.props as { slug: string; icon: string; cw: string };
+const Icon = icon ? (Icons as any)[icon] : null;
+const PEBBLE = "M60 2 C95 -3 122 18 124 48 C126 78 100 100 62 101 C26 102 -2 82 0 50 C2 20 28 7 60 2 Z";
+const square = slug === "profile";
+---
+
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<style is:global>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  .a { position: relative; overflow: hidden; display: grid; place-items: center; background: var(--cw-ground); color: var(--cw-text); }
+  .tall { width: 1080px; height: 1920px; }
+  .sq { width: 1080px; height: 1080px; }
+  .disc { width: 640px; height: 640px; border-radius: 50%; display: grid; place-items: center; background: var(--cw-fill); color: var(--cw-fill-text); }
+  .mark { width: 620px; height: auto; }
+  .mark path { fill: var(--cw-accent); }
+  .mark rect { fill: var(--cw-ground); }
+</style>
+</head>
+<body>
+  {square ? (
+    <div class={`a sq cw-${cw}`}>
+      <svg class="mark" viewBox="0 0 125 102" aria-hidden="true"><path d={PEBBLE} /><rect x="-20" y="58" width="180" height="12" transform="rotate(-7 62 64)" /></svg>
+    </div>
+  ) : (
+    <div class={`a tall cw-${cw}`}>
+      <div class="disc"><Icon size={300} strokeWidth={1.6} /></div>
+    </div>
+  )}
+</body>
+</html>

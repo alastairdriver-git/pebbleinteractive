@@ -1,0 +1,11 @@
+Every price and chart in Glint's business portal prototype comes from real market data.
+
+Glint is a gold and silver payments platform with its own Mastercard, and it's launching business accounts in the UK and US. Its head of engineering set out three needs: a business web portal good enough to show partners, onboarding built from the compliance officer's data-capture specification, and one design system the app, the web and the brand could all draw on.
+
+We designed and prototyped the portal from onboarding through buying, storing and selling gold and silver. Onboarding branches on business type to meet US and UK ownership rules. And we brought Glint's app design system into code from Figma, alongside its brand guidelines.
+
+Glint now has a working product to show partners, and a design system and specifications its developers build from.
+
+pebbleinteractive.com/work/glint
+
+#Fintech #AIPrototyping #DesignSystems #ProductDesign

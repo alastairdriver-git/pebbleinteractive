@@ -1,0 +1,68 @@
+# DRAFT ARTICLE: site/src/content/articles/lift-and-shift-moving-a-live-platform-onto-a-new-design-system.md
+# is still draft: true. Publish it before this video goes out, or the url 404s.
+# Video script for the article of the same name. Headless: real Keystone
+# media from site/public/work/smart-pension plus steps. Everything here is
+# from the article and the published case study.
+# Edit freely, then set approved: true (Ali only).
+title: "Lift and shift: moving a live platform onto a new design system"
+eyebrow: Design systems in practice
+url: pebbleinteractive.com/articles/lift-and-shift-moving-a-live-platform-onto-a-new-design-system
+approved: false
+scenes:
+  - type: title
+    eyebrow: Design systems in practice
+    kicker: Pebble Interactive
+    title: Move the platform first. Redesign it second.
+    say: >
+      The riskiest way to adopt a new design system is to redesign everything at the same time.
+
+  - type: statement
+    text: One launch day. Everything changes.
+    say: >
+      A big-bang redesign piles the risk into one release. When something looks wrong,
+      it's hard to tell if the cause is the new component, the new design, or the old code underneath.
+
+  - type: media
+    src: /work/smart-pension/smartpension-keystone-trimmed.mp4
+    caption: Keystone, the design system behind the Smart platform.
+    say: >
+      At Smart Pension we established Keystone from scratch. The tokens, the Figma libraries and a React front end.
+      A programme called Lift and Shift then moved the existing designs onto it.
+
+  - type: points
+    heading: Two jobs, kept apart
+    points:
+      - "Lift: same screen, new parts"
+      - "Shift: improve the shared parts"
+      - "New ideas go out as betas"
+    say: >
+      Lift is the move. Rebuild a screen from the new tokens and components, so nobody notices.
+      Shift is the change. An improvement made once in the system reaches every screen and every brand.
+      New ideas went out as betas first.
+
+  - type: steps
+    heading: Lift first, shift second
+    steps:
+      - Take an inventory
+      - Map old values to tokens
+      - Build the components screens use
+      - Move one screen at a time
+      - Redesign on the system
+    say: >
+      The order rarely changes. Take an inventory of every colour, size and component.
+      Map old values to tokens, merging near-duplicates. Build the components screens use most.
+      Move one screen at a time, checking each against the live one. Then redesign on the system.
+
+  - type: media
+    src: /work/smart-pension/smartpension-keystone-poster.webp
+    caption: Several brands and languages, one set of tokens.
+    say: >
+      Brands are themes, not separate codebases. With colours named for what they do,
+      a brand is a set of values for the same names. Keystone is now live in four countries,
+      including right-to-left languages.
+
+  - type: end
+    cta: Read the full article
+    url: pebbleinteractive.com/articles
+    say: >
+      Keep the move and the redesign apart. The full method is at pebbleinteractive dot com.

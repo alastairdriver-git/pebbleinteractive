@@ -1,0 +1,9 @@
+Stop AI tools inventing UI. Give them your design system.
+
+A 16-page guide and a working TypeScript MCP server that serves your tokens and component docs to Claude Code, Claude Desktop, Cursor and VS Code. Read-only, tested, with an example AGENTS.md.
+
+Generated screens that use your real components, not a guess.
+
+$29 (£24). Link in bio.
+
+#MCP #ModelContextProtocol #DesignSystems #ClaudeCode #Cursor #VSCode #AITools #AIDesign #DesignTokens #FrontEnd #TypeScript #DesignEngineering

@@ -1,0 +1,11 @@
+Everyone's talking about MCP. Most explanations are written for engineers, and stop before you've tried it.
+
+MCP for designers is a free 7-page guide that explains it in plain words, then walks you through connecting Figma's MCP server to Claude Code or Cursor in about half an hour. You build a screen from one of your own Figma frames, and review what the AI got wrong.
+
+It also has a starter AGENTS.md so AI tools follow your design system's rules, the plans and seats you'll need (checked on 16 November 2026), an 8-point checklist, and what to ask your developers for next.
+
+No coding needed. You paste a few commands into a terminal, and nothing you do changes your real files.
+
+Free: pebbleinteractive.com/products/mcp-for-designers
+
+#MCP #Figma #DesignSystems #ClaudeCode #AIinDesign

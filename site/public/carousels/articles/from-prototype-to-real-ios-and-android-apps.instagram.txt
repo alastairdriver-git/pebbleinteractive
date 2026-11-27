@@ -1,0 +1,9 @@
+A web prototype isn't a native app with the boring bits left out.
+
+iOS and Android have their own languages, conventions and gatekeepers. Port the web and the apps feel slightly foreign on both.
+
+Keep tokens in one neutral source and generate Swift, Kotlin and CSS from it. Settle flow, content and data on the web, where it's cheap. Then check VoiceOver, TalkBack and store rules by hand.
+
+Link in bio.
+
+#DesignSystems #DesignTokens #iOSDesign #AndroidDesign #SwiftUI #JetpackCompose #MobileDesign #AppDesign #Prototyping #ProductDesign #Accessibility #UIDesign

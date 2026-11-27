@@ -6,7 +6,7 @@ export type Slide =
   | { kind: "outcomes"; items: string[]; label?: string }
   | { kind: "inside"; items: { icon: string; title: string }[] }
   | { kind: "cta"; title: string; price: string; url: string }
-  | { kind: "read"; title: string; url: string };
+  | { kind: "read"; title: string; url: string; eyebrow?: string; heading?: string; cta?: string };
 
 export function slidesFor(p: any): (Slide & { cw: string })[] {
   const d = p.data;
@@ -37,6 +37,23 @@ export function slidesForWork(w: any): (Slide & { cw: string })[] {
   d.workstreams.forEach((ws: any, i: number) => s.push({ kind: "point", icon: icons[i % icons.length], title: ws.title, body: ws.body }));
   s.push({ kind: "outcomes", items: d.demonstrates.map((x: any) => x.skill), label: "What this demonstrates" });
   s.push({ kind: "read", title: d.client, url: `pebbleinteractive.com/work/${w.id}` });
+  let n = 0;
+  return s.map((x) => ({
+    ...x,
+    cw: x.kind === "hook" ? "ink" : x.kind === "problem" ? "cream" : x.kind === "outcomes" || x.kind === "read" ? "pink" : n++ % 2 ? "ink" : "mint",
+  }));
+}
+
+/** Carousel for an article, from its `carousel` frontmatter: hook, the
+    problem, each point, the short version, then "read the article". */
+export function slidesForArticle(a: any): (Slide & { cw: string })[] {
+  const d = a.data;
+  const c = d.carousel;
+  const s: Slide[] = [{ kind: "hook", pill: d.series, title: c.hook ?? d.title }];
+  s.push({ kind: "problem", text: c.problem, label: "The problem" });
+  for (const p of c.points) s.push({ kind: "point", icon: p.icon, title: p.title, body: p.body });
+  s.push({ kind: "outcomes", items: c.takeaways, label: "The short version" });
+  s.push({ kind: "read", title: d.title, url: `pebbleinteractive.com/articles/${a.id}`, eyebrow: "Article", heading: "Read the full article", cta: "Read it free" });
   let n = 0;
   return s.map((x) => ({
     ...x,

@@ -62,6 +62,22 @@ Every article should have 2 to 4 visuals. All of these go in the Markdown on a l
 
 Typography: articles use `.article-prose` (centred 44rem column, lead paragraph, pink markers). Pink (`--pink`) is a fill colour only, never small text on the light background.
 
+### LinkedIn carousels for articles
+
+Add a `carousel:` block to the article's frontmatter (`hook`, `problem`, 3–4 `points` with lucide icons, 3–4 `takeaways`, and `caption`, the LinkedIn post text). Copy comes from the article only. Then, from `site/`:
+
+```bash
+pnpm og -- carousels articles            # PNG slides + PDF per article
+pnpm og -- carousels articles/<slug>     # just one
+pnpm og -- carousels captions            # post text only → public/carousels/articles/<slug>.txt
+```
+
+Draft articles are skipped unless the build runs with `CAROUSEL_DRAFTS=1` (`CAROUSEL_DRAFTS=1 pnpm build && node scripts/og.mjs carousels articles/<slug>`). Don't commit a draft's carousel until the article is published. Diagram-card titles must fit on one line (about 30 characters), and `flow`/`steps` cards hold 4 items at most.
+
+### LinkedIn page assets
+
+`site/src/pages/linkedin-cards/` renders the company logo, company cover, profile banner and two intro posts at 2× into `brand/linkedin/` (`pnpm build && node scripts/og.mjs linkedin`). Page copy is in `brand/linkedin/README.md`. Distribution plan: `docs/social-distribution-plan.md` in the parent folder.
+
 ## Products
 
 Files: `site/src/content/products/<slug>.md`, frontmatter plus a short Markdown body. `status` is `draft` (hidden in production), `soon` (listed as coming soon, noindex) or `live`. A live product needs `checkoutUrl` (the Lemon Squeezy checkout link) or, if `price: 0`, a `downloadUrl`; the build fails otherwise. Live products get `Product` + `Offer` JSON-LD and the Lemon Squeezy overlay checkout. Never put client IP (screens, specs, data) in a product.

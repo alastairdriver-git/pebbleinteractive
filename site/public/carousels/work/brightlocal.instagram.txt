@@ -1,0 +1,9 @@
+Our prototypes at BrightLocal go through pull requests, like production code.
+
+BrightLocal, a UK local SEO platform, is rebuilding its product. We're embedded in its Product Design team, building working prototypes from its own design system, with usage guidance in Storybook.
+
+The result so far: clear recommendations the product team could act on, and a way of working the in-house team now shares.
+
+Link in bio.
+
+#CaseStudy #DesignSystems #AIPrototyping #Prototyping #Storybook #ProductDesign #UXDesign #SaaSDesign #B2BSaaS #LocalSEO #DesignEngineering #BrightonDesign

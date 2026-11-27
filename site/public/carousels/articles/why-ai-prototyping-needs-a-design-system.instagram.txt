@@ -1,0 +1,11 @@
+AI can make a settings page in seconds. It won't be your settings page.
+
+Close-but-wrong spacing. A component you don't have. A colour that isn't in your palette.
+
+Trying another direction now costs almost nothing, so the question becomes: is this right, and could we ship it?
+
+A design system answers that. Tokens limit choices, components replace invention, guidance carries judgement.
+
+Link in bio.
+
+#AIPrototyping #DesignSystems #DesignTokens #GenerativeUI #AIDesign #Prototyping #ProductDesign #UXDesign #UIDesign #ComponentLibrary #AITools #DesignEngineering

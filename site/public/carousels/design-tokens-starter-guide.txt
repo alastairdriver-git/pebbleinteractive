@@ -1,0 +1,13 @@
+Most token systems that cause trouble have one tier: a palette with names like blue-500, used straight in product code.
+
+It works until the first theme. Then every screen needs touching.
+
+The design tokens starter guide is a free 9-page PDF on structuring and naming tokens so themes are cheap and nobody guesses. You sort your own colours into primitive, semantic and component tiers, with a worked example in the DTCG 2025.10 format. You name tokens for what they do, with a pattern your team can follow, and add a dark mode without renaming anything.
+
+It ends with a 10-point audit you can run on your own system this week, and the token naming cheat sheet.
+
+No particular tool needed. A text editor is enough.
+
+pebbleinteractive.com/products/design-tokens-starter-guide
+
+#DesignTokens #DesignSystems #DarkMode #ProductDesign

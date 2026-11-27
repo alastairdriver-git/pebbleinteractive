@@ -3,3 +3,9 @@ out/
 .env
 public/audio/
 public/site/
+
+# ElevenLabs avatar clips: large source footage, kept locally (not used by the site)
+assets/duet/
+assets/duet-02/
+assets/duet-02-v2/
+assets/harness/

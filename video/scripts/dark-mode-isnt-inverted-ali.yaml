@@ -1,0 +1,44 @@
+# Short: dark mode isn't the light theme inverted. Values from the dark theme
+# in the high-contrast article's live demo. Voice: Ali. Points to
+# light-dark-and-high-contrast (published).
+title: Dark mode isn't inverted
+eyebrow: Theming
+url: pebbleinteractive.com/articles/light-dark-and-high-contrast
+approved: true  # Ali, 27 Nov 2026: "Spend voice credits it's fine" (A/B: Ali vs Rae)
+scenes:
+  - type: title
+    eyebrow: Theming
+    kicker: Pebble Interactive
+    title: Dark mode isn't inverted
+    say: Dark mode isn't your light theme, flipped.
+
+  - type: compare
+    heading: Flipped vs designed
+    left: { label: "Just inverted", bad: true, items: ["Pure black page", "Same dark accent, now hard to see", "Shadows for depth, now invisible"] }
+    right: { label: "Designed for dark", items: ["Near-black page", "A lighter accent and focus ring", "Raised surfaces a step lighter"] }
+    say: >
+      Flip the colours and you get a pure black page, an accent that disappears, and shadows nobody can see.
+      A designed dark theme uses a near-black page, a lighter accent, and raised surfaces that get a step lighter instead.
+
+  - type: swatches
+    heading: Dark values, same names
+    swatches:
+      - { color: "#0f1417", label: "color.surface.page", note: "#0f1417", dark: true }
+      - { color: "#1a2227", label: "color.surface.raised", note: "#1a2227", dark: true }
+      - { color: "#8f9ca4", label: "color.text.subtle", note: "5.7:1" }
+      - { color: "#5cc2ba", label: "color.action.primary", note: "lighter on dark" }
+      - { color: "#e6ebed", label: "color.text", note: "13.4:1" }
+    say: >
+      Same token names, new values. Raised surfaces are lighter than the page. Subtle text still clears five to one.
+      And the accent gets lighter so it holds up on a dark surface.
+
+  - type: media
+    src: /captures/high-contrast-light-and-dark.mp4
+    fit: contain
+    caption: "Light to dark: same names, new values."
+    say: That's the whole trick. Components never ask which theme they're in.
+
+  - type: end
+    cta: Test every theme
+    url: pebbleinteractive.com/articles
+    say: How to test every theme is at pebbleinteractive dot com.

@@ -5,6 +5,7 @@
    the web-font stylesheet href. No brand strings are hard-coded here. */
 import SiteHeader from "../components/SiteHeader.tsx";
 import SiteFooter from "../components/SiteFooter.astro";
+import VercelAnalytics from "@vercel/analytics/astro";
 import type { NavItem, SiteConfig } from "../types";
 
 interface Props {
@@ -72,6 +73,7 @@ const ogImage = image ? new URL(image, Astro.site ?? Astro.url).href : undefined
       <slot />
     </main>
     <SiteFooter site={site} />
+    {site.analytics === "vercel" && <VercelAnalytics />}
 
     <script>
       // Overlay header: solidify on scroll by toggling [data-scrolled]. Harmless

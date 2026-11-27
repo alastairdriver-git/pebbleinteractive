@@ -1,0 +1,13 @@
+In a six-month GP pilot, 35% of patients with follow-up data maintained or improved their cardiovascular risk score.
+
+Metadvice combines AI and patient records to help clinicians make better decisions. Clinicians needed decision support in their everyday workflow, not another system to check.
+
+As the sole designer, I worked with Metadvice's data scientists and clinical lead, a practising GP, testing workflows in usability sessions. Risk factors, vitals and history appear where they matter, with the most relevant signals first. I also built the front end in TypeScript and Tailwind CSS, so what shipped matched the design.
+
+The Ball Tree GP practice pilot tracked 908 patients: 3.8 predicted cardiovascular events avoided and an estimated £35k saved.
+
+"Alastair has a real instinct for what matters in the data and what doesn't. He worked hand in hand with our data scientists, and built something clinicians actually wanted to use." Charlotte Kenny, Managing Director and GP, Metadvice
+
+pebbleinteractive.com/work/metadvice
+
+#HealthTech #DesignSystems #ClinicalDecisionSupport #ProductDesign
