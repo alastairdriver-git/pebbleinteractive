@@ -1,0 +1,99 @@
+---
+/* Automated website design system health audit: the customer gives a URL
+   and email, start-audit checks the site loads and opens a Polar checkout,
+   and the private runner emails the PDF after payment.
+   Hidden (noindex, not in the nav) until OPEN is true. */
+import "../../styles/global.css";
+import BaseLayout from "@grade/astro-kit/BaseLayout.astro";
+import { Section, Container } from "@gradeui/ui";
+import * as Icons from "lucide-react";
+import { SITE, NAV, FONT_HREF } from "../../lib/site.config";
+
+const OPEN = false;
+const PRICE = "£79";
+const ENDPOINT = "https://bsgozddtqobbhvllerrw.supabase.co/functions/v1/start-audit";
+const title = "Website design system health audit";
+const description = "An automated audit of your live site: tokens, components, accessibility and AI readiness, scored against Pebble's health checklist and emailed as a PDF.";
+const checks = [
+  { icon: "Palette", title: "Tokens", body: "How much of your colour, type and spacing comes from tokens, how they're named, and whether themes like dark mode are driven by them." },
+  { icon: "Component", title: "Components", body: "How many differently shaped buttons and inputs you ship, and how many font sizes, radii and spacing values are in use." },
+  { icon: "Accessibility", title: "Accessibility", body: "WCAG 2.2 AA checks with axe-core on every page, focus visibility tested with the keyboard, and contrast in light and dark." },
+  { icon: "Bot", title: "Ready for AI tools", body: "llms.txt, Markdown versions, structured data and whether AI crawlers can read the site." },
+];
+---
+
+<BaseLayout site={SITE} nav={NAV} fontHref={FONT_HREF} title={`${title} — Pebble Interactive`} description={description}>
+  {!OPEN && <meta slot="head" name="robots" content="noindex" />}
+
+  <div class="bg-camel">
+    <Section pad="lg">
+      <Container maxW="xl">
+        <div class="contact-hero">
+          <span class="eyebrow">Automated audit</span>
+          <h1 class="text-balance font-display text-4xl leading-[1.08] tracking-tight sm:text-6xl">How healthy is your design system, from the outside?</h1>
+          <p class="max-w-2xl text-pretty text-xl leading-[1.45] opacity-85">Give us your website. We check up to 12 pages in a real browser and email you a scored report with the evidence and what to fix first. Usually within the hour.</p>
+        </div>
+      </Container>
+    </Section>
+  </div>
+
+  <div class="cw-band cw-mint product-thanks" id="paid" hidden>
+    <Container maxW="xl">
+      <div class="product-thanks-inner">
+        <span class="product-icon" aria-hidden="true"><Icons.MailCheck size={22} strokeWidth={2} /></span>
+        <div>
+          <p class="product-thanks-title">Thank you. Your audit is in the queue.</p>
+          <p>The report will arrive by email, usually within the hour. If it hasn't come by tomorrow, email <a href="mailto:hello@pebbleinteractive.com">hello@pebbleinteractive.com</a>.</p>
+        </div>
+      </div>
+    </Container>
+  </div>
+
+  <Section pad="lg">
+    <Container maxW="xl">
+      <div class="contact-grid">
+        <div>
+          <h2 class="product-h2">What we check</h2>
+          <div class="product-inside">
+            {checks.map((c) => { const I = (Icons as any)[c.icon] ?? Icons.Check; return (
+              <div><span class="product-icon small" aria-hidden="true"><I size={18} strokeWidth={2} /></span><div><strong>{c.title}</strong><span>{c.body}</span></div></div>
+            ); })}
+          </div>
+          <p class="contact-hint" style="margin-top:1.5rem">We only score what a public website can show. Questions about your design files, code and team process are listed in the report for you to answer, so you get the full checklist.</p>
+        </div>
+
+        <aside class="contact-aside">
+          <form class="contact-form audit-form" id="audit-form" novalidate data-endpoint={ENDPOINT}>
+            <fieldset>
+              <legend>{OPEN ? `Run an audit · ${PRICE}` : "Opening soon"}</legend>
+              <label>Website<input name="url" type="text" inputmode="url" placeholder="example.com" required /></label>
+              <label>Email for the report<input name="email" type="email" autocomplete="email" required /></label>
+              <label class="contact-trap" aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off" /></label>
+              <button type="submit" class="product-cta" disabled={!OPEN}>{OPEN ? `Continue to payment · ${PRICE}` : "Not open yet"}</button>
+              <p class="contact-hint">{OPEN ? "Secure checkout by Polar, with VAT handled for you." : "Want one now? Email hello@pebbleinteractive.com and we'll run it for you."}</p>
+              <p class="contact-status" id="audit-status" role="status" aria-live="polite"></p>
+            </fieldset>
+          </form>
+        </aside>
+      </div>
+    </Container>
+  </Section>
+
+  <script is:inline>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.get("paid") === "1") { document.getElementById("paid").hidden = false; history.replaceState(null, "", location.pathname); }
+      var form = document.getElementById("audit-form"); if (!form) return;
+      var status = document.getElementById("audit-status");
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var fd = new FormData(form), btn = form.querySelector("button");
+        btn.disabled = true; status.textContent = "Checking your site loads…";
+        fetch(form.dataset.endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: fd.get("url"), email: fd.get("email"), fax: fd.get("fax") }) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) { if (!res.ok || !res.j.url) throw new Error(res.j && res.j.error); location.href = res.j.url; })
+          .catch(function (e) { btn.disabled = false; status.textContent = (e && e.message) || "Something went wrong. Please try again."; });
+      });
+    })();
+  </script>
+</BaseLayout>
