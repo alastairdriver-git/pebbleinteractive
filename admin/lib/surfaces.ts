@@ -266,84 +266,105 @@ export function leadEditor(l: Lead): Msg[] {
 }
 
 /* ── Audits ─────────────────────────────────────────────── */
-import { EMAIL_THEMES, type Audit, type PaidRun } from "./audits";
-const AUDIT_TONE: Record<string, string> = { running: "accent", done: "success", failed: "pink", queued: "accent", sent: "success", cancelled: "neutral" };
+import { EMAIL_THEMES, type Run, type RunnerStatus } from "./audits";
 const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const usd = (n?: number | null) => `$${(n ?? 0).toFixed(2)}`;
+const hostOf = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+const scoreTone = (s: number | null) => ((s ?? 0) >= 75 ? "success" : (s ?? 0) >= 50 ? "accent" : "pink");
+const STATUS_LABEL: Record<string, string> = { queued: "Queued", running: "Running…", done: "Ready", sent: "Sent", failed: "Failed", cancelled: "Refunded" };
 
-const usd = (n?: number) => (n ? `$${n.toFixed(2)}` : "$0.00");
-
-export function auditsData(audits: Audit[], paid: PaidRun[], url = "") {
-  const spent = audits.reduce((t, a) => t + (a.cost_usd ?? 0), 0);
+function runRow(r: Run) {
+  const ready = r.status === "done" || r.status === "sent";
+  const sending = r.send_status === "requested" || r.send_status === "sending" ? `Sending to ${r.send_to}…`
+    : r.send_status === "failed" ? `Send failed: ${r.send_error ?? ""}` : r.sent_to?.length ? `Sent to ${r.sent_to.at(-1)}` : "";
   return {
-    url, testTo: "", theme: "ink",
-    preview: "/api/audits/email-preview?theme=ink", previewLabel: "Preview the email in this style",
-    counts: { run: String(audits.filter((a) => a.status === "done").length), spent: usd(spent), paid: String(paid.filter((r) => r.status === "sent").length) },
-    note: audits.some((a) => a.status === "running") ? "An audit takes 1 to 3 minutes. Press Refresh to see it finish." : "",
-    empty: audits.length ? "" : "No audits yet. Enter a website above to run one. Nothing is sent to anyone.",
-    audits: audits.map((a) => ({
-      id: a.id,
-      title: a.host,
-      detail: [when(a.started_at), a.status === "done" ? `${a.score}% · ${a.band}` : a.status === "running" ? "Running…" : "Failed", a.sent_to?.length ? `Sent to ${a.sent_to.at(-1)}` : ""].filter(Boolean).join(" · "),
-      tag: a.status === "done" ? `${a.score}%` : a.status,
-      tone: a.status === "done" ? ((a.score ?? 0) >= 75 ? "success" : (a.score ?? 0) >= 50 ? "accent" : "pink") : AUDIT_TONE[a.status],
-    })),
-    paidEmpty: paid.length ? "" : "No paid orders yet.",
-    paid: paid.map((r) => ({
-      id: r.id,
-      title: new URL(r.url).hostname.replace(/^www\./, ""),
-      detail: [when(r.created_at), r.email, r.score != null ? `${r.score}%` : "", r.error ? "Error: " + r.error.slice(0, 80) : ""].filter(Boolean).join(" · "),
-      tag: r.status, tone: AUDIT_TONE[r.status] ?? "neutral",
-    })),
+    id: r.id,
+    title: hostOf(r.url),
+    detail: [when(r.created_at), r.source === "paid" ? `Paid · ${r.email}` : "", ready ? r.band ?? "" : STATUS_LABEL[r.status] ?? r.status, sending].filter(Boolean).join(" · "),
+    tag: ready && r.score != null ? `${r.score}%` : STATUS_LABEL[r.status] ?? r.status,
+    tone: ready ? scoreTone(r.score) : r.status === "failed" ? "pink" : "accent",
   };
 }
 
-export function auditsSurface(audits: Audit[], paid: PaidRun[]): Msg[] {
+export function auditsData(runs: Run[], runner: RunnerStatus) {
+  const mine = runs.filter((r) => r.source === "studio"), paid = runs.filter((r) => r.source === "paid");
+  const monthStart = new Date(); monthStart.setUTCDate(1); monthStart.setUTCHours(0, 0, 0, 0);
+  const busy = runs.some((r) => ["queued", "running"].includes(r.status) || ["requested", "sending"].includes(r.send_status ?? ""));
+  return {
+    url: "", testTo: "", theme: "ink",
+    runner: runner.online
+      ? `Audit runner online${runner.model ? "" : " · no Claude key, so reports use template wording"}${runner.email ? "" : " · no Resend key, so emails can't send"}`
+      : runner.lastSeen ? `Audit runner offline since ${when(runner.lastSeen)}. Paid orders wait in the queue until it's back.` : "Audit runner not set up yet. Audits wait in the queue until it starts.",
+    note: busy ? "Working… press Refresh in a minute. An audit takes 1 to 3 minutes; an email about 10 seconds." : "",
+    counts: {
+      paid: String(paid.filter((r) => r.status === "sent" && new Date(r.created_at) >= monthStart).length),
+      run: String(mine.filter((r) => r.status === "done").length),
+      spent: usd(runs.filter((r) => new Date(r.created_at) >= monthStart).reduce((t, r) => t + Number(r.cost_usd ?? 0), 0)),
+    },
+    preview: "/api/audits/email-preview?theme=ink",
+    empty: mine.length ? "" : "No audits yet. Enter a website above to run one. Nothing is sent to anyone.",
+    audits: mine.map(runRow),
+    paidEmpty: paid.length ? "" : "No paid orders yet. They appear here, and are emailed to the customer automatically.",
+    paid: paid.map(runRow),
+  };
+}
+
+export function auditsSurface(runs: Run[], runner: RunnerStatus): Msg[] {
   return create(
     "audits",
     [
-      { id: "root", component: "Card", eyebrow: "Pebble Studio", title: "Website audits", children: ["stats", "intro", "form", "note", "mine", "testSection", "paidSection"] },
-      { id: "stats", component: "Row", children: ["sRun", "sSpent", "sPaid"] },
-      { id: "sRun", component: "Stat", label: "Audits run", value: bind("/counts/run") },
-      { id: "sSpent", component: "Stat", label: "Claude spend", value: bind("/counts/spent") },
-      { id: "sPaid", component: "Stat", label: "Paid and sent", value: bind("/counts/paid") },
-      { id: "intro", component: "Text", tone: "muted", text: "Run the design system health audit on any website. Crawling and scoring run on this Mac for free. Claude writing the words costs roughly $0.50 to $1 a report, and only when its key is set. Nothing is emailed until you choose." },
+      { id: "root", component: "Card", eyebrow: "Pebble Studio", title: "Website audits", children: ["runner", "stats", "paidSection", "mine", "testSection"] },
+      { id: "runner", component: "Text", tone: "muted", text: bind("/runner") },
+      { id: "stats", component: "Row", children: ["sPaid", "sRun", "sSpent"] },
+      { id: "sPaid", component: "Stat", label: "Paid audits this month", value: bind("/counts/paid") },
+      { id: "sRun", component: "Stat", label: "Your audits", value: bind("/counts/run") },
+      { id: "sSpent", component: "Stat", label: "Claude spend this month", value: bind("/counts/spent") },
+      { id: "paidSection", component: "Section", title: "Paid orders", hint: "Customers get their report by email automatically", children: ["paidEmpty", "paidList"] },
+      { id: "paidEmpty", component: "Text", tone: "muted", text: bind("/paidEmpty") },
+      { id: "paidList", component: "Column", gap: "sm", children: { componentId: "paidRun", path: "/paid" } },
+      { id: "paidRun", component: "ListItem", title: bind("title"), detail: bind("detail"), tag: bind("tag"), tone: bind("tone"),
+        action: { event: { name: "open_audit", context: { id: bind("id") } } } },
+      { id: "mine", component: "Section", title: "Run an audit", hint: "For a prospect or a client. Nothing is emailed until you send it.", children: ["form", "note", "empty", "list"] },
       { id: "form", component: "Row", children: ["url", "run", "refresh"] },
       { id: "url", component: "TextField", label: "Website", placeholder: "example.com", value: bind("/url") },
       { id: "run", component: "Button", label: "Run audit", variant: "primary", action: { event: { name: "run_audit", context: { url: bind("/url") } } } },
       { id: "refresh", component: "Button", label: "Refresh", variant: "ghost", action: { event: { name: "refresh_audits", context: {} } } },
       { id: "note", component: "Text", tone: "muted", text: bind("/note") },
-      { id: "mine", component: "Section", title: "Your audits", children: ["empty", "list"] },
       { id: "empty", component: "Text", tone: "muted", text: bind("/empty") },
       { id: "list", component: "Column", gap: "sm", children: { componentId: "audit", path: "/audits" } },
       { id: "audit", component: "ListItem", title: bind("title"), detail: bind("detail"), tag: bind("tag"), tone: bind("tone"),
         action: { event: { name: "open_audit", context: { id: bind("id") } } } },
-      { id: "testSection", component: "Section", title: "Test emails", hint: "Uses a sample report and puts [Test] in the subject", children: ["testRow", "previewLink"] },
+      { id: "testSection", component: "Section", title: "Test emails", hint: "Sends a sample report, marked [Test] in the subject", children: ["testRow", "previewLink"] },
       { id: "testRow", component: "Row", children: ["theme", "testTo", "testSend"] },
       { id: "theme", component: "Choice", label: "Style", options: [...EMAIL_THEMES], value: bind("/theme"),
         action: { event: { name: "set_email_theme", context: { theme: bind("/theme") } } } },
       { id: "testTo", component: "TextField", label: "Send to", placeholder: "you@pebbleinteractive.com", value: bind("/testTo") },
       { id: "testSend", component: "Button", label: "Send test email", variant: "primary", action: { event: { name: "send_test_email", context: { to: bind("/testTo"), theme: bind("/theme") } } } },
-      { id: "previewLink", component: "Link", label: bind("/previewLabel"), href: bind("/preview") },
-      { id: "paidSection", component: "Section", title: "Paid orders", children: ["paidEmpty", "paidList"] },
-      { id: "paidEmpty", component: "Text", tone: "muted", text: bind("/paidEmpty") },
-      { id: "paidList", component: "Column", gap: "sm", children: { componentId: "paidRun", path: "/paid" } },
-      { id: "paidRun", component: "ListItem", title: bind("title"), detail: bind("detail"), tag: bind("tag"), tone: bind("tone") },
+      { id: "previewLink", component: "Link", label: "Preview the email in this style", href: bind("/preview") },
     ],
-    auditsData(audits, paid),
+    auditsData(runs, runner),
   );
 }
 
-export function auditEditor(a: Audit): Msg[] {
-  const facts = a.status === "done"
-    ? [{ k: "Score", v: `${a.score}% (${a.band})` }, { k: "Pages checked", v: String(a.pages ?? "") }, { k: "Words by", v: a.model === "template" ? "Template (no Claude key)" : a.model ?? "" }, { k: "Cost to run", v: a.model === "template" ? "$0.00 (all local)" : `${usd(a.cost_usd)} (Claude)` }, { k: "Run", v: when(a.started_at) }]
-    : [{ k: "Status", v: a.status }, { k: "Started", v: when(a.started_at) }];
+export function auditEditor(r: Run): Msg[] {
+  const ready = r.status === "done" || r.status === "sent";
+  const facts = [
+    ...(r.source === "paid" ? [{ k: "Customer", v: r.email ?? "" }] : []),
+    ...(ready ? [
+      { k: "Score", v: `${r.score}% (${r.band})` }, { k: "Pages checked", v: String(r.pages ?? "") },
+      { k: "Words by", v: r.model === "template" ? "Template (no Claude key)" : r.model ?? "" },
+      { k: "Cost to run", v: r.model === "template" ? "$0.00 (no Claude)" : `${usd(r.cost_usd)} (Claude)` },
+    ] : [{ k: "Status", v: STATUS_LABEL[r.status] ?? r.status }]),
+    { k: "Ordered", v: when(r.created_at) },
+    ...(r.sent_to?.length ? [{ k: "Emailed to", v: r.sent_to.join(", ") }] : []),
+  ];
   return create(
     "editor",
     [
-      { id: "root", component: "Card", eyebrow: "Website audit", title: bind("/a/host"), children: ["open", "emailLink", "site", "facts", "fixHead", "fixes", "error", "sendTheme", "sendTo", "actions"] },
-      { id: "emailLink", component: "Link", label: bind("/a/emailLabel"), href: bind("/a/email") },
-      { id: "sendTheme", component: "Choice", label: "Email style", options: [...EMAIL_THEMES], value: bind("/a/theme") },
-      { id: "open", component: "Link", label: bind("/a/pdfLabel"), href: bind("/a/pdf") },
+      { id: "root", component: "Card", eyebrow: r.source === "paid" ? "Paid audit" : "Website audit", title: bind("/a/host"),
+        children: ready ? ["open", "emailLink", "site", "facts", "fixHead", "fixes", "error", "sendTheme", "sendTo", "actions"] : ["site", "facts", "error", "closeRow"] },
+      { id: "open", component: "Link", label: "Open the PDF report", href: bind("/a/pdf") },
+      { id: "emailLink", component: "Link", label: "Preview the email", href: bind("/a/email") },
       { id: "site", component: "Link", label: "Visit the site", href: bind("/a/url") },
       { id: "facts", component: "Column", gap: "sm", children: { componentId: "fact", path: "/a/facts" } },
       { id: "fact", component: "MetricRow", label: bind("k"), value: bind("v"), status: "plain" },
@@ -351,18 +372,19 @@ export function auditEditor(a: Audit): Msg[] {
       { id: "fixes", component: "Column", gap: "sm", children: { componentId: "fix", path: "/a/fixes" } },
       { id: "fix", component: "Text", text: bind("t") },
       { id: "error", component: "Text", tone: "muted", text: bind("/a/error") },
+      { id: "sendTheme", component: "Choice", label: "Email style", options: [...EMAIL_THEMES], value: bind("/a/theme") },
       { id: "sendTo", component: "TextField", label: "Email the report to", placeholder: "name@company.com", value: bind("/a/to") },
       { id: "actions", component: "Row", justify: "end", children: ["cancel", "send"] },
+      { id: "closeRow", component: "Row", justify: "end", children: ["cancel"] },
       { id: "cancel", component: "Button", label: "Close", variant: "ghost", action: { event: { name: "close_editor", context: { surface: "editor" } } } },
       { id: "send", component: "Button", label: "Send report", variant: "primary", action: { event: { name: "send_audit", context: { id: bind("/a/id"), to: bind("/a/to"), theme: bind("/a/theme") } } } },
     ],
     { a: {
-      id: a.id, host: a.host, url: a.url, to: "", theme: "ink",
-      email: a.status === "done" ? `/api/audits/email-preview?id=${a.id}` : "", emailLabel: "Preview the email",
-      pdf: a.status === "done" ? `/api/audits/${a.id}/pdf` : "", pdfLabel: "Open the PDF report",
-      facts, fixHead: a.fixes?.length ? "What to fix first" : "",
-      fixes: (a.fixes ?? []).map((t, i) => ({ t: `${i + 1}. ${t}` })),
-      error: a.error ? `What went wrong: ${a.error}` : a.sent_to?.length ? `Already sent to ${a.sent_to.join(", ")}` : "",
+      id: r.id, host: hostOf(r.url), url: r.url, to: r.source === "paid" ? r.email ?? "" : "", theme: r.send_theme ?? "ink",
+      pdf: `/api/audits/${r.id}/pdf`, email: `/api/audits/email-preview?id=${r.id}&theme=${r.send_theme ?? "ink"}`,
+      facts, fixHead: r.fixes?.length ? "What to fix first" : "",
+      fixes: (r.fixes ?? []).map((t, i) => ({ t: `${i + 1}. ${t}` })),
+      error: r.status === "failed" ? `What went wrong: ${r.error ?? "unknown"}` : r.send_status === "failed" ? `Last send failed: ${r.send_error ?? ""}` : "",
     } },
   );
 }

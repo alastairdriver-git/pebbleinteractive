@@ -4,7 +4,7 @@
    place. Phase 2 exposes the same operations as MCP tools. */
 import { NextResponse } from "next/server";
 import { currentUser, getItems, getLeads, getProducts, updateItem, updateLead, updateProduct, LEAD_STATUSES, STATUSES, type ItemStatus, type LeadStatus, type Product } from "@/lib/data";
-import { cleanUrl, EMAIL_THEMES, getAudit, getPaidRuns, listAudits, sendAudit, sendTestEmail, startAudit } from "@/lib/audits";
+import { cleanUrl, EMAIL_THEMES, getRun, listRuns, queueAudit, requestSend, requestTestEmail, runnerStatus } from "@/lib/audits";
 import { auditEditor, auditsData, itemEditor, leadEditor, leadsData, LEAD_VIEWS, productEditor, productsData, remove, scheduleData, updateData, VIEWS, type LeadView, type View } from "@/lib/surfaces";
 
 type Action = { name?: string; context?: Record<string, unknown> };
@@ -83,20 +83,19 @@ export async function POST(req: Request) {
       case "run_audit": {
         let url: URL;
         try { url = cleanUrl(str(c.url)); } catch (e) { return NextResponse.json({ error: (e as Error).message || "Give a website address, like example.com" }, { status: 400 }); }
-        startAudit(url);
-        return NextResponse.json({ messages: [updateData("audits", auditsData(listAudits(), await getPaidRuns()))] });
+        await queueAudit(url);
+        return NextResponse.json({ messages: [updateData("audits", auditsData(await listRuns(), await runnerStatus()))] });
       }
       case "refresh_audits":
-        return NextResponse.json({ messages: [updateData("audits", auditsData(listAudits(), await getPaidRuns()))] });
+        return NextResponse.json({ messages: [updateData("audits", auditsData(await listRuns(), await runnerStatus()))] });
       case "open_audit": {
-        const a = getAudit(str(c.id));
-        if (!a) return NextResponse.json({ error: "Audit not found" }, { status: 404 });
-        return NextResponse.json({ messages: auditEditor(a) });
+        const r = await getRun(str(c.id));
+        if (!r) return NextResponse.json({ error: "Audit not found" }, { status: 404 });
+        return NextResponse.json({ messages: auditEditor(r) });
       }
       case "send_audit": {
-        await sendAudit(str(c.id), str(c.to).trim(), str(c.theme));
-        const a = getAudit(str(c.id))!;
-        return NextResponse.json({ messages: [updateData("audits", auditsData(listAudits(), await getPaidRuns())), ...auditEditor(a)] });
+        await requestSend(str(c.id), str(c.to).trim(), str(c.theme));
+        return NextResponse.json({ messages: [updateData("audits", auditsData(await listRuns(), await runnerStatus())), remove("editor")] });
       }
       case "set_email_theme": {
         const theme = (EMAIL_THEMES as readonly string[]).includes(str(c.theme)) ? str(c.theme) : "ink";
@@ -105,9 +104,9 @@ export async function POST(req: Request) {
         ] });
       }
       case "send_test_email": {
-        await sendTestEmail(str(c.to).trim(), str(c.theme));
+        await requestTestEmail(str(c.to).trim(), str(c.theme));
         return NextResponse.json({ messages: [
-          { version: "1.0", updateDataModel: { surfaceId: "audits", path: "/note", value: `Test email (${str(c.theme) || "ink"}) sent to ${str(c.to).trim()}. Check your inbox and spam folder.` } },
+          { version: "1.0", updateDataModel: { surfaceId: "audits", path: "/note", value: `Test email (${str(c.theme) || "ink"}) queued for ${str(c.to).trim()}. It goes out within about 10 seconds while the runner is online.` } },
         ] });
       }
       default:
