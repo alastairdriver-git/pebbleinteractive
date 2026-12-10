@@ -45,6 +45,10 @@ const ogImage = image ? new URL(image, Astro.site ?? Astro.url).href : undefined
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    {/* Dark mode follows the system setting (data-mode="light"|"dark" on <html> forces one).
+        Sets .dark before first paint so Grade's dark: styles and the tokens agree. */}
+    <script is:inline>(function(){var d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");function s(){var f=d.getAttribute("data-mode");d.classList.toggle("dark",f?f==="dark":m.matches)}s();m.addEventListener("change",s)})();</script>
     <link rel="canonical" href={canonicalURL} />
     {site.logo && <link rel="icon" href={site.logo} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />

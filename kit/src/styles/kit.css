@@ -24,13 +24,13 @@
    Link/button colours win over the utility classes via descendant specificity. */
 .gds-site-header--overlay {
   background: transparent;
-  color: #fff;
+  color: oklch(var(--camel-foreground, 1 0 0));
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   border-bottom: 1px solid transparent;
 }
 .gds-site-header--overlay a,
 .gds-site-header--overlay button {
-  color: #fff;
+  color: oklch(var(--camel-foreground, 1 0 0));
 }
 .gds-site-header--overlay[data-scrolled="true"] {
   background: oklch(var(--background) / 0.9);

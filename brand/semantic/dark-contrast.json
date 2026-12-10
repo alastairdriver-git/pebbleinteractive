@@ -1,0 +1,162 @@
+{
+  "$description": "Dark mode when the user asks for more contrast.",
+  "color": {
+    "surface": {
+      "page": {
+        "$type": "color",
+        "$value": "{color.ink-deep}",
+        "$description": "The page ground."
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.ink-panel}",
+        "$description": "Cards, popovers and form panels on the page."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.ink-muted}",
+        "$description": "Quiet panels, chips and stat tiles."
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.ink-raised}",
+        "$description": "Full-bleed bands that flip the page: the ink band."
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.cream}",
+        "$description": "Body text and headings."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.fog-light}",
+        "$description": "Secondary text: captions, hints, metadata."
+      },
+      "on-inverse": {
+        "$type": "color",
+        "$value": "{color.cream}",
+        "$description": "Text on surface.inverse."
+      },
+      "on-action": {
+        "$type": "color",
+        "$value": "{color.ink}",
+        "$description": "Text on action.primary."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.ink-line-strong}",
+        "$description": "Hairlines, dividers and control borders."
+      },
+      "control": {
+        "$type": "color",
+        "$value": "{color.fog}",
+        "$description": "Borders of inputs and other controls (WCAG 1.4.11: 3:1 against the ground)."
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.teal-light}",
+        "$description": "Primary actions."
+      }
+    },
+    "accent": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.teal-light}",
+        "$description": "Eyebrows, links and interpuncts on the page."
+      },
+      "on-inverse": {
+        "$type": "color",
+        "$value": "{color.teal-light}",
+        "$description": "Accent text on surface.inverse."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{color.ink}",
+        "$description": "Text on an accent fill."
+      }
+    },
+    "highlight": {
+      "fill": {
+        "$type": "color",
+        "$value": "{color.pink}",
+        "$description": "Brand pink fills: pills, markers, call to action. Never small text."
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": "{color.ink}",
+        "$description": "Text on highlight.fill."
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.pink-deep}",
+        "$description": "Soft pink panels."
+      },
+      "on-soft": {
+        "$type": "color",
+        "$value": "{color.pink-pale}",
+        "$description": "Text on highlight.soft."
+      },
+      "on-soft-subtle": {
+        "$type": "color",
+        "$value": "{color.pink-pale}",
+        "$description": "Secondary text on highlight.soft."
+      },
+      "on-soft-accent": {
+        "$type": "color",
+        "$value": "{color.pink-pale}",
+        "$description": "Accent text (eyebrows) on highlight.soft."
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$description": "Keyboard focus outline."
+      }
+    },
+    "status": {
+      "info": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.teal-night}",
+          "$description": "Info pill fill."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.teal-light}",
+          "$description": "Info pill text."
+        }
+      },
+      "success": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.green-night}",
+          "$description": "Success pill fill."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.green-pale}",
+          "$description": "Success pill text."
+        }
+      },
+      "warning": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.amber-night}",
+          "$description": "Warning pill fill."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.amber-pale}",
+          "$description": "Warning pill text."
+        }
+      }
+    }
+  }
+}

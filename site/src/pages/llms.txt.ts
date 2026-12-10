@@ -17,6 +17,12 @@ Contact: hello@pebbleinteractive.com
 
 Every article and product is also available as Markdown: add .md to its address.
 
+## Design system
+
+- [Design tokens (DTCG JSON)](${SITE_URL}/tokens.json): Pebble's tokens. Primitives are the palette; semantic tokens (surface, text, border, action, accent, highlight, focus, status) have light, dark, light-contrast and dark-contrast values with the same names. Use the semantic tokens.
+- [A2UI catalogue](${SITE_URL}/a2ui/catalog/v1.json): the components an agent may use to build Pebble interfaces (A2UI 1.0), with a description of when to use each.
+- [Grade](https://gradeui.com): the open design system Pebble's components are built on.
+
 ## Case studies
 
 ${work.map((w) => line(`${w.data.client}: ${w.data.title}`, `/work/${w.id}`, w.data.intro)).join("\n")}

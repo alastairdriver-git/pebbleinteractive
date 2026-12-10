@@ -7,7 +7,10 @@
   "exports": {
     "./tokens.json": "./tokens.json",
     "./tokens.css": "./dist/tokens.css",
-    ".": "./dist/tokens.js"
+    ".": "./dist/tokens.js",
+    "./semantic/*": "./semantic/*"
   },
-  "scripts": { "build": "node build.mjs" }
+  "scripts": {
+    "build": "node build.mjs"
+  }
 }

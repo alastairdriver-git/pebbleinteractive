@@ -114,44 +114,35 @@ h1, h2, h3,
    OKLCH token set under the theme id. Placeholder palette: tune at will.
    ─────────────────────────────────────────────────────────────────────── */
 :root[data-grade-theme="pebble"] {
-  --background: 0.975 0.004 85;            /* warm off-white stone */
-  --foreground: 0.245 0.015 240;           /* deep ink */
-  --bg-base: 0.975 0.004 85;
-  --fg-base: 0.245 0.015 240;
-  --card: 1 0 0;
-  --card-foreground: 0.245 0.015 240;
-  --popover: 1 0 0;
-  --popover-foreground: 0.245 0.015 240;
-  --primary: 0.420 0.070 210;              /* deep teal */
-  --primary-foreground: 0.975 0.004 85;
-  --secondary: 0.945 0.006 85;
-  --secondary-foreground: 0.300 0.015 240;
-  --muted: 0.945 0.006 85;
-  --muted-foreground: 0.520 0.012 240;
-  /* Accent split from primary: deeper, greener teal — same family as
-     primary (hue 210) but pulled toward blue-green and given more chroma,
-     so it reads as a distinct voice without leaving the palette.
-     Carries interpuncts, links, and eyebrows. */
-  --accent: 0.45 0.095 195;
-  --accent-foreground: 0.975 0.004 85;
-  /* Accent for use ON the dark camel band — same teal family lifted to
-     AA-contrast lightness against --camel (L 0.245). */
-  --accent-on-camel: 0.82 0.09 195;
-  /* Pink: the bright second accent. A FILL colour (pills, markers, numbers,
-     highlights, progress); never small text on the light ground, where it
-     fails contrast. Text on pink is --pink-foreground. */
-  --pink: 0.72 0.19 352;
-  --pink-foreground: 0.245 0.045 220;
-  --pink-soft: 0.95 0.04 352;
-  --border: 0.900 0.006 85;
-  --input: 0.900 0.006 85;
-  --ring: 0.420 0.070 210;
+  /* Grade's theme variables, mapped to Pebble's semantic tokens
+     (@pebble/brand: semantic/light.json, dark.json, light-contrast.json,
+     dark-contrast.json). Components never name a colour: they use these,
+     and the mode (light, dark, more contrast) switches every one at once. */
+  --background: var(--pb-surface-page-lch);
+  --foreground: var(--pb-text-default-lch);
+  --bg-base: var(--pb-surface-page-lch);
+  --fg-base: var(--pb-text-default-lch);
+  --card: var(--pb-surface-raised-lch);
+  --card-foreground: var(--pb-text-default-lch);
+  --popover: var(--pb-surface-raised-lch);
+  --popover-foreground: var(--pb-text-default-lch);
+  --primary: var(--pb-action-primary-lch);
+  --primary-foreground: var(--pb-text-on-action-lch);
+  --secondary: var(--pb-surface-muted-lch);
+  --secondary-foreground: var(--pb-text-default-lch);
+  --muted: var(--pb-surface-muted-lch);
+  --muted-foreground: var(--pb-text-subtle-lch);
+  --accent: var(--pb-accent-text-lch);
+  --accent-foreground: var(--pb-accent-on-accent-lch);
+  --accent-on-camel: var(--pb-accent-on-inverse-lch);
+  --border: var(--pb-border-default-lch);
+  --input: var(--pb-border-control-lch);
+  --ring: var(--pb-focus-ring-lch);
+  /* The inverse band (the kit's .bg-camel utility). */
+  --camel: var(--pb-surface-inverse-lch);
+  --camel-foreground: var(--pb-text-on-inverse-lch);
   --radius: 0.625rem;
 
-  /* Band pairing for the kit's .bg-camel utility — deep ink-teal ground,
-     warm stone foreground. Used for the full-bleed Grade band. */
-  --camel: 0.245 0.045 220;
-  --camel-foreground: 0.965 0.006 85;
 
   /* Fluid modular type ladder — the Utopia model from @gradeui/core's
      modular-scales.ts: TWO major-third (1.25) ladders, mobile from a
@@ -289,7 +280,7 @@ h1, h2, h3,
 .article-head { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2.5rem; }
 .article-byline { display: flex; flex-wrap: wrap; gap: .5rem; font-size: var(--text-sm); color: oklch(var(--muted-foreground)); padding-top: 1.25rem; border-top: 1px solid oklch(var(--border)); }
 .article-byline a { color: oklch(var(--foreground)); font-weight: 600; text-decoration: none; }
-.article-draft { align-self: flex-start; font-size: var(--text-sm); font-weight: 600; padding: .25rem .75rem; border-radius: 999px; background: oklch(0.93 0.08 85); color: oklch(0.35 0.08 70); }
+.article-draft { align-self: flex-start; font-size: var(--text-sm); font-weight: 600; padding: .25rem .75rem; border-radius: 999px; background: var(--pb-status-warning-fill); color: var(--pb-status-warning-text); }
 .article-hero { margin: 3rem 0 0; }
 .article-hero img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid oklch(var(--border)); }
 .article-body { margin-top: 3rem; }
@@ -385,8 +376,8 @@ h1, h2, h3,
   text-underline-offset: 4px;
   transition: background-color .15s;
 }
-.article-prose a:hover { background: oklch(var(--pink) / 0.55); text-decoration-color: oklch(var(--foreground)); }
-.article-prose mark { background: linear-gradient(transparent 55%, oklch(var(--pink)) 0); color: inherit; padding: 0 .1em; }
+.article-prose a:hover { background: oklch(var(--pb-highlight-fill-lch) / 0.55); text-decoration-color: oklch(var(--foreground)); }
+.article-prose mark { background: linear-gradient(transparent 55%, var(--pb-highlight-fill) 0); color: inherit; padding: 0 .1em; }
 .article-prose ul, .article-prose ol { padding-left: 0; }
 .article-prose ul { list-style: none; }
 .article-prose ul > li { position: relative; padding-left: 1.6em; }
@@ -398,7 +389,7 @@ h1, h2, h3,
   width: 0.5em;
   height: 0.5em;
   border-radius: 999px;
-  background: oklch(var(--pink));
+  background: var(--pb-highlight-fill);
 }
 .article-prose ol { list-style: none; counter-reset: step; }
 .article-prose ol > li { position: relative; padding-left: 2.4em; counter-increment: step; }
@@ -412,8 +403,8 @@ h1, h2, h3,
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: oklch(var(--pink));
-  color: oklch(var(--pink-foreground));
+  background: var(--pb-highlight-fill);
+  color: var(--pb-highlight-on-fill);
   font-family: var(--font-display);
   font-size: 0.8em;
   font-weight: 700;
@@ -423,7 +414,7 @@ h1, h2, h3,
 .article-prose blockquote {
   margin: 2.2em 0;
   padding: 0.2em 0 0.2em 1.4rem;
-  border-left: 0.35rem solid oklch(var(--pink));
+  border-left: 0.35rem solid var(--pb-highlight-fill);
   font-family: var(--font-display);
   font-size: 1.45em;
   line-height: 1.3;
@@ -432,7 +423,7 @@ h1, h2, h3,
   color: oklch(var(--foreground));
 }
 .article-prose blockquote p { margin: 0; }
-.article-prose hr { border: 0; height: 1rem; margin: 3em 0; background: radial-gradient(circle, oklch(var(--pink)) 0.3rem, transparent 0.32rem) center / 1.6rem 1rem repeat-x; max-width: 4.8rem; margin-inline: auto; }
+.article-prose hr { border: 0; height: 1rem; margin: 3em 0; background: radial-gradient(circle, var(--pb-highlight-fill) 0.3rem, transparent 0.32rem) center / 1.6rem 1rem repeat-x; max-width: 4.8rem; margin-inline: auto; }
 .article-prose code { font-size: 0.88em; padding: 0.12em 0.4em; border-radius: 6px; background: oklch(var(--muted)); color: oklch(var(--foreground)); }
 .article-prose pre { padding: 1.1rem 1.3rem; border-radius: var(--radius); background: oklch(var(--camel)); color: oklch(var(--camel-foreground)); overflow-x: auto; font-size: 0.85em; line-height: 1.6; }
 .article-prose pre code { background: none; padding: 0; color: inherit; }
@@ -440,14 +431,14 @@ h1, h2, h3,
 .article-prose figure.wide { width: min(64rem, calc(100vw - 2rem)); margin-left: 50%; transform: translateX(-50%); }
 .article-prose figure img, .article-prose figure video { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid oklch(var(--border)); background: oklch(var(--muted)); }
 .article-prose figcaption { margin-top: 0.75rem; font-size: var(--text-sm); line-height: 1.5; color: oklch(var(--muted-foreground)); }
-.article-prose figcaption::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.5em; border-radius: 999px; background: oklch(var(--pink)); vertical-align: 0.05em; }
+.article-prose figcaption::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.5em; border-radius: 999px; background: var(--pb-highlight-fill); vertical-align: 0.05em; }
 .article-prose table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
 .article-prose th, .article-prose td { text-align: left; padding: 0.6em 0.8em 0.6em 0; border-bottom: 1px solid oklch(var(--border)); vertical-align: top; }
 .article-prose th { font-weight: 620; color: oklch(var(--foreground)); }
 
 /* Series pill and reading progress on article pages. */
-.article-series { align-self: flex-start; display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .85rem; border-radius: 999px; background: oklch(var(--pink)); color: oklch(var(--pink-foreground)); font-size: var(--text-sm); font-weight: 650; font-variation-settings: "wdth" 112; letter-spacing: 0.02em; }
-.reading-progress { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60; background: oklch(var(--pink)); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.article-series { align-self: flex-start; display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .85rem; border-radius: 999px; background: var(--pb-highlight-fill); color: var(--pb-highlight-on-fill); font-size: var(--text-sm); font-weight: 650; font-variation-settings: "wdth" 112; letter-spacing: 0.02em; }
+.reading-progress { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60; background: var(--pb-highlight-fill); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
 @supports (animation-timeline: scroll()) {
   .reading-progress { animation: reading-progress linear both; animation-timeline: scroll(root); }
   @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -455,7 +446,7 @@ h1, h2, h3,
 
 /* Link preview cards in articles (a URL on a line of its own). */
 .article-prose a.link-card { display: grid; grid-template-columns: 1fr; margin: 2.2em 0; border: 1px solid oklch(var(--border)); border-radius: var(--radius); overflow: hidden; background: oklch(var(--card)); color: oklch(var(--foreground)); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
-.article-prose a.link-card:hover { background: oklch(var(--card)); border-color: oklch(var(--pink)); box-shadow: 0 10px 30px oklch(var(--foreground) / 0.08); }
+.article-prose a.link-card:hover { background: oklch(var(--card)); border-color: var(--pb-highlight-fill); box-shadow: 0 10px 30px oklch(var(--foreground) / 0.08); }
 @media (min-width: 640px) { .article-prose a.link-card { grid-template-columns: 15rem 1fr; } }
 .link-card-media { display: block; aspect-ratio: 1200 / 630; background: oklch(var(--muted)); border-bottom: 1px solid oklch(var(--border)); }
 @media (min-width: 640px) { .link-card-media { aspect-ratio: auto; border-bottom: 0; border-right: 1px solid oklch(var(--border)); } }
@@ -473,11 +464,11 @@ h1, h2, h3,
 @media (min-width: 960px) { .product-hero-grid { grid-template-columns: 1.35fr 1fr; gap: 4rem; } }
 .product-title { line-height: 1.1; letter-spacing: -0.02em; max-width: 16em; }
 .product-hero-image { width: 100%; height: auto; border-radius: calc(var(--radius) * 1.4); box-shadow: 0 30px 60px oklch(0 0 0 / .35); }
-.product-pill { align-self: flex-start; padding: .35rem .9rem; border-radius: 999px; background: oklch(var(--pink)); color: oklch(var(--pink-foreground)); font-size: var(--text-sm); font-weight: 650; font-variation-settings: "wdth" 110; }
+.product-pill { align-self: flex-start; padding: .35rem .9rem; border-radius: 999px; background: var(--pb-highlight-fill); color: var(--pb-highlight-on-fill); font-size: var(--text-sm); font-weight: 650; font-variation-settings: "wdth" 110; }
 .product-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: .5rem; }
-.product-cta { display: inline-flex; align-items: center; padding: .95rem 1.6rem; border-radius: 999px; background: oklch(var(--pink)); color: oklch(var(--pink-foreground)) !important; font-weight: 700; font-variation-settings: "wdth" 110; text-decoration: none; transition: transform .15s, box-shadow .15s; }
-.product-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 24px oklch(var(--pink) / .35); }
-.product-cta-soon { background: oklch(1 0 0 / .12); color: oklch(var(--camel-foreground)) !important; }
+.product-cta { display: inline-flex; align-items: center; padding: .95rem 1.6rem; border-radius: 999px; background: var(--pb-highlight-fill); color: var(--pb-highlight-on-fill) !important; font-weight: 700; font-variation-settings: "wdth" 110; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.product-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 24px oklch(var(--pb-highlight-fill-lch) / .35); }
+.product-cta-soon { background: color-mix(in oklch, oklch(var(--camel-foreground)) 14%, transparent); color: oklch(var(--camel-foreground)) !important; }
 .product-hero-note { font-size: var(--text-sm); opacity: .75; }
 .product-hero-link { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .product-problem { display: flex; flex-direction: column; gap: 1rem; max-width: 52rem; }
@@ -487,12 +478,12 @@ h1, h2, h3,
 .product-outcomes { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem 2.5rem; }
 @media (min-width: 760px) { .product-outcomes { grid-template-columns: 1fr 1fr; } }
 .product-outcomes li { display: flex; gap: .85rem; align-items: flex-start; font-size: var(--text-lg); line-height: 1.4; font-weight: 520; }
-.product-tick { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 999px; background: oklch(var(--pink)); color: oklch(var(--pink-foreground)); margin-top: .05rem; }
+.product-tick { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 999px; background: var(--pb-highlight-fill); color: var(--pb-highlight-on-fill); margin-top: .05rem; }
 .product-highlights { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .product-highlight { display: flex; flex-direction: column; gap: .6rem; padding: 1.5rem; border-radius: calc(var(--radius) * 1.3); background: oklch(var(--muted)); }
 .product-highlight h3 { margin: .4rem 0 0; font-size: var(--text-xl); line-height: 1.2; }
 .product-highlight p { margin: 0; color: oklch(var(--muted-foreground)); line-height: 1.55; }
-.product-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: calc(var(--radius) * .9); background: oklch(var(--camel)); color: oklch(var(--pink)); }
+.product-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: calc(var(--radius) * .9); background: oklch(var(--camel)); color: var(--pb-highlight-fill); }
 .product-icon.small { width: 2.25rem; height: 2.25rem; flex: none; }
 .product-video { width: 100%; border-radius: calc(var(--radius) * 1.3); background: oklch(var(--camel)); }
 .product-previews { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
@@ -509,7 +500,7 @@ h1, h2, h3,
 .product-faqs { display: flex; flex-direction: column; max-width: 52rem; border-top: 1px solid oklch(var(--border)); }
 .product-faqs details { border-bottom: 1px solid oklch(var(--border)); padding: 1.1rem 0; }
 .product-faqs summary { cursor: pointer; font-weight: 620; font-size: var(--text-lg); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-.product-faqs summary::after { content: "+"; color: oklch(var(--pink)); font-weight: 700; }
+.product-faqs summary::after { content: "+"; color: var(--pb-highlight-fill); font-weight: 700; }
 .product-faqs details[open] summary::after { content: "–"; }
 .product-faqs p { margin: .75rem 0 0; color: oklch(var(--muted-foreground)); line-height: 1.6; max-width: 46rem; }
 .product-final { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
@@ -534,7 +525,7 @@ h1, h2, h3,
 .product-block + .product-block { margin-top: 3.5rem; }
 .cw-band .product-tick { background: var(--cw-fill); color: var(--cw-fill-text); }
 .cw-band .product-highlight { background: color-mix(in oklch, var(--cw-ground) 70%, white); }
-.cw-mint .product-highlight { background: oklch(0.95 0.035 195); }
+.cw-mint .product-highlight { background: color-mix(in oklch, var(--cw-ground), white 50%); }
 .cw-band .product-highlight p { color: var(--cw-muted); }
 .cw-mint .product-icon { background: var(--pb-navy); color: var(--pb-mint); }
 .cw-white .product-previews img { box-shadow: 0 12px 30px oklch(0.245 0.045 220 / .1); }
@@ -560,7 +551,7 @@ h1, h2, h3,
 .contact-form label:not(.contact-chip) { display: flex; flex-direction: column; gap: .4rem; font-weight: 600; font-size: .95rem; }
 .contact-form input:not([type=checkbox]):not([type=radio]), .contact-form select, .contact-form textarea {
   font: inherit; font-weight: 400; color: oklch(var(--foreground)); background: oklch(var(--background));
-  border: 1.5px solid oklch(var(--border)); border-radius: calc(var(--radius) * .75); padding: .75rem .9rem; width: 100%;
+  border: 1.5px solid oklch(var(--input)); border-radius: calc(var(--radius) * .75); padding: .75rem .9rem; width: 100%;
 }
 .contact-form textarea { resize: vertical; line-height: 1.5; }
 .contact-form input:focus-visible, .contact-form select:focus-visible, .contact-form textarea:focus-visible { outline: 3px solid oklch(var(--ring, var(--foreground))); outline-offset: 1px; border-color: oklch(var(--foreground)); }
@@ -570,7 +561,7 @@ h1, h2, h3,
 .contact-chips { display: flex; flex-wrap: wrap; gap: .6rem; }
 .contact-chip { position: relative; cursor: pointer; }
 .contact-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.contact-chip span { display: inline-flex; align-items: center; padding: .6rem 1rem; border-radius: 999px; border: 1.5px solid oklch(var(--border)); background: oklch(var(--background)); font-size: .95rem; transition: background .12s, border-color .12s; }
+.contact-chip span { display: inline-flex; align-items: center; padding: .6rem 1rem; border-radius: 999px; border: 1.5px solid oklch(var(--input)); background: oklch(var(--background)); font-size: .95rem; transition: background .12s, border-color .12s; }
 .contact-chip:hover span { border-color: oklch(var(--foreground) / .5); }
 .contact-chip input:checked + span { background: oklch(var(--camel)); color: oklch(var(--camel-foreground)); border-color: oklch(var(--camel)); }
 .contact-chip input:focus-visible + span { outline: 3px solid oklch(var(--ring, var(--foreground))); outline-offset: 2px; }
@@ -598,7 +589,23 @@ h1, h2, h3,
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23123a44' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 1rem center; background-size: 1rem;
 }
-.audit-form fieldset { background: oklch(1 0 0); border-radius: var(--radius); padding: 1.5rem; gap: 1rem; }
+.audit-form fieldset { background: var(--pb-surface-raised); border-radius: var(--radius); padding: 1.5rem; gap: 1rem; }
 .audit-form legend { float: left; width: 100%; margin-bottom: .25rem; font-size: 1.35rem; }
 .audit-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; justify-content: center; }
 .audit-form button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* ── Modes ───────────────────────────────────────────────────────────────
+   Native controls and scrollbars follow the mode. Light colourways (cream,
+   white) would be bright slabs in dark mode, so they take the dark surfaces;
+   ink, pink and mint are brand moments and keep their own colours. */
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+.dark .cw-cream, .dark .cw-white {
+  --cw-ground: var(--pb-surface-raised);
+  --cw-text: var(--pb-text-default);
+  --cw-muted: var(--pb-text-subtle);
+  --cw-accent: var(--pb-accent-text);
+  --cw-fill: var(--pb-highlight-fill);
+  --cw-fill-text: var(--pb-highlight-on-fill);
+}
+.dark .cw-ink { --cw-ground: var(--pb-surface-inverse); }
