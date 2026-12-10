@@ -2,7 +2,9 @@
 /* Automated website design system health audit: the customer gives a URL
    and email, start-audit checks the site loads and opens a Polar checkout,
    and the private runner emails the PDF after payment.
-   Hidden (noindex, not in the nav) until OPEN is true. */
+   Hidden (noindex, not in the nav) until OPEN is true.
+   Test mode: /audits/website?test=1 enables the form while it's closed, for
+   end-to-end tests against Polar's sandbox (see audit-runner/README.md). */
 import "../../styles/global.css";
 import BaseLayout from "@grade/astro-kit/BaseLayout.astro";
 import { Section, Container } from "@gradeui/ui";
@@ -84,6 +86,11 @@ const checks = [
       var q = new URLSearchParams(location.search);
       if (q.get("paid") === "1") { document.getElementById("paid").hidden = false; history.replaceState(null, "", location.pathname); }
       var form = document.getElementById("audit-form"); if (!form) return;
+      if (q.get("test") === "1") {
+        var b = form.querySelector("button"); b.disabled = false; b.textContent = "Continue to test payment";
+        form.querySelector("legend").textContent = "Test mode";
+        form.querySelector(".contact-hint").textContent = "Polar sandbox: pay with card 4242 4242 4242 4242, any future date, any CVC.";
+      }
       var status = document.getElementById("audit-status");
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
