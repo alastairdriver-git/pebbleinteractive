@@ -4,7 +4,8 @@
    place. Phase 2 exposes the same operations as MCP tools. */
 import { NextResponse } from "next/server";
 import { currentUser, getItems, getLeads, getProducts, updateItem, updateLead, updateProduct, LEAD_STATUSES, STATUSES, type ItemStatus, type LeadStatus, type Product } from "@/lib/data";
-import { itemEditor, leadEditor, leadsData, LEAD_VIEWS, productEditor, productsData, remove, scheduleData, updateData, VIEWS, type LeadView, type View } from "@/lib/surfaces";
+import { cleanUrl, EMAIL_THEMES, getAudit, getPaidRuns, listAudits, sendAudit, sendTestEmail, startAudit } from "@/lib/audits";
+import { auditEditor, auditsData, itemEditor, leadEditor, leadsData, LEAD_VIEWS, productEditor, productsData, remove, scheduleData, updateData, VIEWS, type LeadView, type View } from "@/lib/surfaces";
 
 type Action = { name?: string; context?: Record<string, unknown> };
 const str = (v: unknown) => (typeof v === "string" ? v : v == null ? "" : String(v));
@@ -78,6 +79,36 @@ export async function POST(req: Request) {
         });
         const view = (LEAD_VIEWS as readonly string[]).includes(str(c.view)) ? (str(c.view) as LeadView) : "Open";
         return NextResponse.json({ messages: [updateData("leads", leadsData(await getLeads(), view)), remove("editor")] });
+      }
+      case "run_audit": {
+        let url: URL;
+        try { url = cleanUrl(str(c.url)); } catch (e) { return NextResponse.json({ error: (e as Error).message || "Give a website address, like example.com" }, { status: 400 }); }
+        startAudit(url);
+        return NextResponse.json({ messages: [updateData("audits", auditsData(listAudits(), await getPaidRuns()))] });
+      }
+      case "refresh_audits":
+        return NextResponse.json({ messages: [updateData("audits", auditsData(listAudits(), await getPaidRuns()))] });
+      case "open_audit": {
+        const a = getAudit(str(c.id));
+        if (!a) return NextResponse.json({ error: "Audit not found" }, { status: 404 });
+        return NextResponse.json({ messages: auditEditor(a) });
+      }
+      case "send_audit": {
+        await sendAudit(str(c.id), str(c.to).trim(), str(c.theme));
+        const a = getAudit(str(c.id))!;
+        return NextResponse.json({ messages: [updateData("audits", auditsData(listAudits(), await getPaidRuns())), ...auditEditor(a)] });
+      }
+      case "set_email_theme": {
+        const theme = (EMAIL_THEMES as readonly string[]).includes(str(c.theme)) ? str(c.theme) : "ink";
+        return NextResponse.json({ messages: [
+          { version: "1.0", updateDataModel: { surfaceId: "audits", path: "/preview", value: `/api/audits/email-preview?theme=${theme}` } },
+        ] });
+      }
+      case "send_test_email": {
+        await sendTestEmail(str(c.to).trim(), str(c.theme));
+        return NextResponse.json({ messages: [
+          { version: "1.0", updateDataModel: { surfaceId: "audits", path: "/note", value: `Test email (${str(c.theme) || "ink"}) sent to ${str(c.to).trim()}. Check your inbox and spam folder.` } },
+        ] });
       }
       default:
         return NextResponse.json({ error: `Unknown action: ${str(action.name)}` }, { status: 400 });
