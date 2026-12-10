@@ -2,7 +2,7 @@
    in a page becomes a working surface rendered from Pebble's own catalogue,
    with the JSON messages that built it and a log of what the user's actions
    send back to the agent. "Replay" streams the messages again one by one. */
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useState, useCallback, useId, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { MessageProcessor } from "@a2ui/web_core/v1_0";
 import { A2uiSurface } from "@a2ui/react";
@@ -37,6 +37,16 @@ export function A2uiDemo({ name }: { name: string }) {
   const onAction = useCallback((a: unknown) => setLog((l) => [a, ...l].slice(0, 3)), []);
   const state = useProcessor(ex?.messages ?? [], step, onAction);
   const json = useMemo(() => JSON.stringify(ex?.messages.slice(0, step) ?? [], null, 2), [ex, step]);
+  const uid = useId();
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const TABS = ["surface", "messages"] as const;
+  // Arrow keys move between tabs (WAI-ARIA tabs pattern, automatic activation).
+  const onTabKey = (e: React.KeyboardEvent) => {
+    const i = TABS.indexOf(tab);
+    const next = e.key === "ArrowRight" ? TABS[(i + 1) % 2] : e.key === "ArrowLeft" ? TABS[(i + 1) % 2] : e.key === "Home" ? TABS[0] : e.key === "End" ? TABS[1] : null;
+    if (!next) return;
+    e.preventDefault(); setTab(next); tabRefs.current[next]?.focus();
+  };
 
   if (!ex) return null;
   const replay = () => {
@@ -50,17 +60,23 @@ export function A2uiDemo({ name }: { name: string }) {
     <div className="pa2-demo">
       <div className="pa2-demo-bar">
         <div className="pa2-prompt"><span className="pa2-prompt-who">You</span>{ex.prompt}</div>
-        <div className="pa2-tabs" role="tablist">
-          <button role="tab" aria-selected={tab === "surface"} onClick={() => setTab("surface")}>Surface</button>
-          <button role="tab" aria-selected={tab === "messages"} onClick={() => setTab("messages")}>Messages</button>
-          <button className="pa2-replay" onClick={replay}>Replay ↻</button>
+        <div className="pa2-tabs">
+          <div className="pa2-tablist" role="tablist" aria-label="Demo view" onKeyDown={onTabKey}>
+            {TABS.map((t) => (
+              <button key={t} ref={(el) => { tabRefs.current[t] = el; }} role="tab" id={`${uid}-${t}`} aria-controls={`${uid}-panel`}
+                aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} onClick={() => setTab(t)}>
+                {t === "surface" ? "Surface" : "Messages"}
+              </button>
+            ))}
+          </div>
+          <button type="button" className="pa2-replay" onClick={replay}>Replay <span aria-hidden="true">↻</span></button>
         </div>
       </div>
-      <div className="pa2-demo-body">
+      <div className="pa2-demo-body" role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-${tab}`} tabIndex={0}>
         {tab === "surface" ? (
           <div className="pa2-surface">
             {state?.surfaces.map((s) => <A2uiSurface key={s.id} surface={s} />)}
-            {step < ex.messages.length && <p className="pa2-streaming">Streaming message {step + 1} of {ex.messages.length}…</p>}
+            {step < ex.messages.length && <p className="pa2-streaming" role="status">Streaming message {step + 1} of {ex.messages.length}…</p>}
           </div>
         ) : (
           <pre className="pa2-json"><code>{json}</code></pre>

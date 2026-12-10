@@ -9,7 +9,8 @@
 .pa2-demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid oklch(1 0 0 / .1); }
 .pa2-prompt { display: flex; align-items: baseline; gap: .6rem; font-weight: 550; font-size: 1.02rem; text-wrap: pretty; }
 .pa2-prompt-who { flex: none; font-size: .78rem; font-weight: 700; letter-spacing: 0; padding: .15rem .5rem; border-radius: 999px; background: oklch(var(--pink)); color: oklch(var(--pink-foreground)); }
-.pa2-tabs { display: flex; gap: .25rem; }
+.pa2-tabs, .pa2-tablist { display: flex; gap: .25rem; align-items: center; }
+.pa2-tabs button:focus-visible { outline: 2px solid oklch(var(--pink)); outline-offset: 2px; }
 .pa2-tabs button { font: inherit; font-size: .85rem; font-weight: 600; padding: .35rem .8rem; border-radius: 999px; border: 0; background: transparent; color: oklch(var(--camel-foreground) / .7); cursor: pointer; }
 .pa2-tabs button[aria-selected="true"] { background: oklch(1 0 0 / .12); color: oklch(var(--camel-foreground)); }
 .pa2-tabs .pa2-replay { color: oklch(var(--pink)); }
@@ -134,3 +135,5 @@ div.pa2-listitem { cursor: default; }
 .pa2-metric-value { font-size: .92rem; text-align: right; min-width: 0; overflow-wrap: anywhere; }
 .pa2-metric:has(.pa2-metric-value) { grid-template-columns: minmax(6rem, auto) 1fr; align-items: baseline; padding: .2rem 0; }
 .pa2-metric:has(.pa2-metric-value) .pa2-metric-label { color: oklch(var(--muted-foreground)); }
+
+.pa2-demo-body:focus-visible { outline: 2px solid oklch(var(--ring, var(--foreground))); outline-offset: -2px; }

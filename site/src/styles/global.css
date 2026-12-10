@@ -566,6 +566,7 @@ h1, h2, h3,
 .contact-form input:focus-visible, .contact-form select:focus-visible, .contact-form textarea:focus-visible { outline: 3px solid oklch(var(--ring, var(--foreground))); outline-offset: 1px; border-color: oklch(var(--foreground)); }
 .contact-optional { font-weight: 400; color: oklch(var(--muted-foreground)); font-size: .85rem; }
 .contact-hint { color: oklch(var(--muted-foreground)); font-size: .95rem; margin: 0; }
+.contact-hint a { color: oklch(var(--foreground)); text-decoration: underline; text-underline-offset: .15em; }
 .contact-chips { display: flex; flex-wrap: wrap; gap: .6rem; }
 .contact-chip { position: relative; cursor: pointer; }
 .contact-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
